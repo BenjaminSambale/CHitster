@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>CHitster</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<header id="kopf">
+  <a class="marke" href="#">CHitster</a>
+  <nav>
+    <button class="leise" id="zuRegeln">Regeln</button>
+    <button class="leise" id="zuDruck">Karten drucken</button>
+    <button class="leise" id="neuesSpiel" hidden>Neues Spiel</button>
+  </nav>
+</header>
+
+<p id="meldung" role="status" hidden></p>
+
+<!-- Startseite -->
+<main id="start" hidden>
+  <section class="einstieg">
+    <div class="plakat" aria-hidden="true"><div class="platte dreht"><span id="spanne"></span></div></div>
+    <form id="einstellungen">
+      <h1 id="frage">Wann wurde das komponiert?</h1>
+      <p>Stück hören, in die eigene Zeitleiste einsortieren, auflösen. Wer zuerst genug Karten richtig gelegt hat, gewinnt.</p>
+      <fieldset>
+        <legend>Wer spielt mit?</legend>
+        <div id="namen"></div>
+        <button type="button" class="leise" id="teamDazu">Team hinzufügen</button>
+      </fieldset>
+      <div class="zeile">
+        <label for="ausgabe">Ausgabe <select id="ausgabe"></select></label>
+        <label for="ziel">Karten zum Sieg
+          <select id="ziel"><option>5</option><option>7</option><option selected>10</option><option>15</option></select>
+        </label>
+        <label for="stufe">Stücke
+          <select id="stufe"></select>
+        </label>
+      </div>
+      <button class="haupt" id="los">Spiel starten</button>
+    </form>
+  </section>
+</main>
+
+<!-- Spiel und Abspielen einer gescannten Karte teilen sich die Bühne -->
+<main id="spiel" hidden>
+  <div id="teams"></div>
+  <section class="buehne">
+    <div class="schacht" id="schacht">
+      <div id="yt"></div>
+      <div class="deckel" id="deckel">
+        <div class="platte" id="platte"><span>?</span></div>
+        <svg class="arm" id="arm" viewBox="0 0 100 200" aria-hidden="true">
+          <circle cx="70" cy="26" r="20" fill="#c9b7c4"/><circle cx="70" cy="26" r="11" fill="#7d6276"/>
+          <path d="M70 26 V120 L44 168" fill="none" stroke="#efe4ec" stroke-width="7" stroke-linejoin="round"/>
+          <rect x="33" y="160" width="17" height="28" rx="3" transform="rotate(28 41 174)" fill="#ffd44f"/>
+        </svg>
+      </div>
+    </div>
+    <div class="pult">
+      <div id="ansage"></div>
+      <div class="tasten" id="technik">
+        <button class="haupt" id="abspielen">Abspielen</button>
+        <button id="vonVorn">Von vorn</button>
+        <button id="vor">30 s vor</button>
+      </div>
+      <div id="aktionen"></div>
+    </div>
+  </section>
+  <section id="leiste" hidden>
+    <h2 id="leisteTitel"></h2>
+    <div class="zeitleiste" id="zeitleiste"></div>
+  </section>
+</main>
+
+<!-- Druckbögen -->
+<main id="druck" hidden>
+  <section class="druckkopf">
+    <h1>Karten zum Ausdrucken</h1>
+    <p>Jeder Bogen hat vorn zwölf QR-Codes und hinten die Lösungen. Beidseitig drucken, über die <b>lange</b> Kante gewendet, Skalierung 100&nbsp;%, Hintergrundgrafiken an. Dann entlang der Linien schneiden.</p>
+    <label for="adresse">Adresse, unter der das Spiel erreichbar ist
+      <input id="adresse" type="url" spellcheck="false">
+    </label>
+    <p class="klein" id="adressHinweis"></p>
+    <div class="zeile">
+      <label for="druckAusgabe">Ausgabe <select id="druckAusgabe"></select></label>
+      <label for="druckStufe">Stücke <select id="druckStufe"></select></label>
+      <button class="haupt" id="drucken">Drucken</button>
+    </div>
+  </section>
+  <div id="boegen"></div>
+</main>
+
+<dialog id="regeln">
+  <h2>Regeln</h2>
+  <ol>
+    <li>Jedes Team beginnt mit einer offenen Karte und zwei Chips.</li>
+    <li>Wer dran ist, hört ein Stück und wählt die Lücke in der eigenen Zeitleiste, in die es gehört. Gleiche Jahre dürfen in beliebiger Reihenfolge liegen.</li>
+    <li>Vor dem Auflösen dürfen die anderen für einen Chip Einspruch erheben und eine andere Lücke wählen. Lag das Team falsch und der Einspruch richtig, geht die Karte an die Einsprecher.</li>
+    <li>Wer Komponist und Werk richtig nennt, bekommt einen Chip (höchstens fünf).</li>
+    <li>Ein Chip tauscht das Stück aus, drei Chips kaufen eine Karte ohne Raten.</li>
+    <li>Wer zuerst die nötige Zahl an Karten hat, gewinnt sofort, auch durch einen Einspruch.</li>
+  </ol>
+  <p>Es zählt das Jahr der Vollendung, bei Opern, Balletten und Schauspielmusik das der Uraufführung und sonst der Erstdruck. „Um“ steht vor ungefähren Jahren. Stücke ohne brauchbare Datierung fehlen, etwa Pachelbels Kanon und die Toccata d-Moll BWV 565.</p>
+  <button class="haupt" id="regelnZu">Schließen</button>
+</dialog>
+
+<script src="stuecke.js"></script>
+<script src="opern.js"></script>
+<script src="qrcode.js"></script>
+<script src="spiel.js"></script>
+</body>
+</html>

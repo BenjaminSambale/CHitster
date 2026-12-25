@@ -1,0 +1,142 @@
+@font-face { font-family: Bodoni; src: url(schrift/bodoni.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Bodoni; src: url(schrift/bodoni-ext.woff2) format("woff2"); font-weight: 400 900; font-display: swap;
+             unicode-range: U+0100-02BA, U+1E00-1E9F, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Figtree; src: url(schrift/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: Figtree; src: url(schrift/figtree-ext.woff2) format("woff2"); font-weight: 300 900; font-display: swap;
+             unicode-range: U+0100-02BA, U+1E00-1E9F, U+2C60-2C7F, U+A720-A7FF; }
+
+:root { color-scheme: dark; --grund: #4b1535; --tief: #330a23; --hell: #fff4ef; --matt: #dcbccd; --gelb: #ffd44f; --tinte: #2a0a1d;
+        --titel: Bodoni, "Bodoni 72", Didot, serif; --rand: max(16px, 4vw); }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--grund); color: var(--hell); font: 17px/1.5 Figtree, system-ui, sans-serif; overflow-x: clip; }
+h1, h2 { font-family: var(--titel); line-height: 1.05; margin: 0; font-weight: 700; text-wrap: balance; }
+h1 { font-size: clamp(34px, 5vw, 54px); }
+p { margin: .8em 0; max-width: 62ch; }
+
+button, select, input { font: inherit; font-size: 16px; min-height: 44px; border-radius: 6px; }
+button { cursor: pointer; border: 0; padding: 8px 18px; background: #7a3a5e; color: var(--hell); font-weight: 600; }
+button:hover { background: #8d4a70; }
+button.haupt { background: var(--gelb); color: var(--tinte); }
+button.haupt:hover { background: #ffe182; }
+button.leise { background: none; color: var(--matt); padding: 8px 10px; }
+button.leise:hover { color: var(--hell); text-decoration: underline; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid var(--gelb); outline-offset: 2px; }
+select, input { background: var(--hell); color: var(--tinte); border: 0; padding: 8px 12px; color-scheme: light; }
+label { display: grid; gap: 4px; font-weight: 600; }
+
+#kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 8px var(--rand); background: var(--tief); }
+#kopf nav { display: flex; flex-wrap: wrap; }
+.marke { font: 700 26px/1 var(--titel); color: var(--hell); text-decoration: none; padding: 8px 0; }
+#meldung { margin: 0; max-width: none; padding: 12px var(--rand); background: var(--gelb); color: var(--tinte); font-weight: 600; }
+
+/* Schallplatte */
+.platte { aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(from 20deg, #fff0 0 8%, #fff3 13%, #fff0 19% 58%, #fff2 63%, #fff0 69%),
+              repeating-radial-gradient(circle, #17090f 0 2px, #2c1622 2.6px 4px); }
+.platte span { width: 36%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  background: radial-gradient(circle, var(--tief) 0 0), #f08a6b; background: #f08a6b; color: var(--tinte); font: 700 clamp(18px, 2.2vw, 30px)/1.05 var(--titel); }
+/* Nur das Etikett dreht sich, der Lichtreflex auf den Rillen bleibt stehen */
+.dreht span { animation: dreh 5s linear infinite; }
+@keyframes dreh { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .dreht span { animation: none; } }
+
+/* Start */
+.einstieg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 5vw; min-height: calc(100vh - 62px); padding: 32px var(--rand); overflow: clip; }
+.plakat .platte { width: min(56vw, 92vh); margin-left: -14vw; }
+.plakat .platte span { font-size: clamp(20px, 3vw, 42px); }
+fieldset { border: 0; padding: 0; margin: 24px 0 16px; }
+legend { font-weight: 600; padding: 0 0 6px; }
+.name { display: flex; gap: 8px; margin-bottom: 8px; }
+.name input { flex: 1; max-width: 340px; }
+.zeile { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin-bottom: 24px; }
+#los { font-size: 19px; padding: 12px 32px; }
+
+/* Teams */
+#teams { display: flex; overflow-x: auto; background: var(--tief); padding: 0 var(--rand); gap: 4px; }
+.team { flex: none; padding: 10px 18px 12px; border-radius: 8px 8px 0 0; color: var(--matt); max-width: 230px; }
+.team b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.team.dran { background: var(--grund); color: var(--hell); }
+.team small { font-size: 14px; display: flex; gap: 10px; align-items: center; white-space: nowrap; }
+.chips { display: inline-flex; gap: 3px; }
+.chips i { width: 12px; height: 12px; border-radius: 50%; background: var(--gelb); }
+
+/* Bühne */
+.buehne { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: center; padding: 24px var(--rand); max-width: 1240px; margin: auto; }
+.schacht { position: relative; aspect-ratio: 16 / 9; min-height: 220px; width: 100%; background: var(--tief); border-radius: 10px; overflow: hidden; }
+.schacht iframe, #yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.deckel { position: absolute; inset: 0; background: #6b2a4d; display: grid; place-items: center; transition: opacity .5s, visibility .5s; }
+.deckel .platte { height: 92%; margin-right: 12%; }
+.deckel .platte span { font-size: clamp(30px, 5vw, 56px); }
+.offen .deckel { opacity: 0; visibility: hidden; }
+.arm { position: absolute; right: 5%; top: 5%; height: 82%; transform-origin: 70% 13%; transform: rotate(-14deg); transition: transform .8s; }
+.arm.liegt { transform: rotate(33deg); }
+/* Notfall: Tippen geht durch die Platte hindurch direkt an den YouTube-Player */
+.durchlass .deckel { pointer-events: none; }
+#ansage h1, #ansage h2 { margin-bottom: 8px; }
+#ansage h1 { font-size: clamp(28px, 3.6vw, 42px); }
+#ansage p { margin: 4px 0; }
+.loesung .jahr { font: 800 clamp(64px, 9vw, 112px)/.9 var(--titel); margin: 0 0 8px; }
+.loesung .jahr small { font-size: .35em; font-weight: 500; }
+.loesung .wer { font-weight: 700; font-size: 21px; }
+.loesung .notiz { color: var(--matt); font-size: 15px; }
+.urteil { font-weight: 700; color: var(--gelb); }
+.tasten, #aktionen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+#aktionen p { width: 100%; margin: 6px 0 0; }
+
+/* Zeitleiste */
+#leiste { background: var(--tief); padding: 20px 0 28px; }
+#leiste h2 { font-size: 24px; padding: 0 var(--rand) 14px; max-width: none; }
+.zeitleiste { display: flex; align-items: stretch; overflow-x: auto; padding: 6px var(--rand) 14px; }
+.zeitleiste::before, .zeitleiste::after { content: ""; margin: auto; }
+.karte { flex: none; width: 146px; min-height: 172px; padding: 12px; border-radius: 6px; color: var(--tinte); display: flex; flex-direction: column; justify-content: space-between; line-height: 1.25; font-size: 14px; }
+.karte b { font: 800 40px/1 var(--titel); }
+.karte b small { font-size: 16px; font-weight: 500; }
+.karte strong, .karte em { display: block; font-style: normal; overflow-wrap: break-word; hyphens: auto; }
+.karte.neu { outline: 4px solid var(--gelb); outline-offset: 2px; }
+.karte.falsch { outline: 4px solid #ff8f7a; outline-offset: 2px; opacity: .75; }
+.luecke { flex: none; width: 52px; margin: 0 6px; padding: 0; background: none; border: 2px dashed #8d4a70; color: var(--matt); font-size: 22px; border-radius: 6px; }
+.luecke:hover:not(:disabled) { background: #6b2a4d; border-color: var(--gelb); color: var(--gelb); }
+.luecke:disabled { opacity: 1; border-color: transparent; color: transparent; width: 10px; margin: 0; }
+.luecke.gewaehlt, .luecke.gewaehlt:disabled { width: 104px; margin: 0 6px; border: 0; background: var(--gelb); color: var(--tinte); font-weight: 700; font-size: 15px; line-height: 1.2; opacity: 1; }
+.luecke.einspruch, .luecke.einspruch:disabled { width: 104px; margin: 0 6px; border: 0; background: #f08a6b; color: var(--tinte); font-weight: 700; font-size: 15px; line-height: 1.2; opacity: 1; }
+
+dialog { background: var(--hell); color: var(--tinte); border: 0; border-radius: 10px; padding: clamp(20px, 4vw, 40px); max-width: 680px; width: calc(100% - 32px); }
+dialog::backdrop { background: #1b0412cc; }
+dialog li { margin: 8px 0; }
+dialog ol { padding-left: 1.3em; }
+
+/* Druck */
+.druckkopf { padding: 32px var(--rand); max-width: 900px; }
+.druckkopf input { width: 100%; max-width: 560px; }
+.klein { font-size: 15px; color: var(--matt); }
+#boegen { background: #d9ccd4; padding: 24px 0; overflow-x: auto; }
+.bogen { width: 210mm; height: 297mm; margin: 0 auto 16px; background: #fff; color: var(--tinte); padding: 20.5mm 10.5mm; display: grid; grid-template: repeat(4, 64mm) / repeat(3, 63mm); overflow: hidden; }
+.feld { border: .2mm solid #bbb; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.feld.vorn { display: grid; place-content: center; justify-items: center; }
+.feld.vorn svg { width: 40mm; height: 40mm; display: block; }
+.feld.vorn i { font: 700 5mm/1 var(--titel); margin-top: 1mm; }
+.feld.hinten { padding: 4.5mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; font-size: 3.4mm; line-height: 1.25; position: relative; }
+.feld.hinten strong { font-size: 4.2mm; }
+.feld.hinten b { font: 800 17mm/1 var(--titel); }
+.feld.hinten b small { font-size: 5mm; font-weight: 500; }
+.feld.hinten i { position: absolute; right: 1.6mm; bottom: 1mm; font-size: 2.2mm; font-style: normal; opacity: .6; }
+
+@media (max-width: 760px) {
+  .einstieg { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 0; }
+  .plakat { height: 200px; }
+  .plakat .platte { width: 330px; margin: -140px auto 0; }
+  .plakat .platte span { place-items: end center; padding-bottom: 16px; font-size: 22px; }
+  .buehne { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 16px; }
+  .karte { width: 128px; }
+}
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { background: #fff; min-height: 0; }
+  #kopf, #meldung, .druckkopf { display: none !important; }
+  #boegen { padding: 0; background: none; overflow: visible; }
+  .bogen { margin: 0; break-after: page; }
+  .bogen:last-child { break-after: auto; }
+}
