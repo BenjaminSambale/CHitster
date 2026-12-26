@@ -1,5 +1,5 @@
 // Ausgabe "Nur Opern". Aufbau der Zeilen wie in stuecke.js, die Nummern beginnen hier bei 1001,
-// damit jeder QR-Code eindeutig bleibt. Jahr ist immer das der Uraufführung.
+// damit sie eindeutig bleiben. Jahr ist immer das der Uraufführung.
 // Operetten und Musicals sind absichtlich nicht dabei.
 
 // Opern aus stuecke.js, die in dieser Ausgabe ebenfalls vorkommen:

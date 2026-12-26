@@ -1,7 +1,7 @@
 // Stückliste für CHitster, eine Karte pro Zeile:
 //   Nr | Jahr | Komponist | Werk | Satz oder Nummer | Stufe | YouTube-IDs | Anmerkung
 //
-// Nr      steckt im QR-Code. Bei gedruckten Karten nicht mehr ändern, neue Stücke hinten anhängen.
+// Nr      eindeutig, auch über opern.js und klavier.js hinweg. Laufende Spiele merken sich diese Nummern.
 // Jahr    Vollendung, bei Bühnenwerken Uraufführung, ersatzweise Erstdruck. "~" heißt ungefähr.
 // Stufe   1 = bekannt, 2 = für Kenner
 // IDs     durch Leerzeichen getrennt. Lässt sich die erste Aufnahme nicht abspielen, kommt die nächste.

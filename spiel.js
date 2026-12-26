@@ -16,10 +16,10 @@ const STUECK = new Map([...KLASSIK, ...NEUE_OPERN, ...NEUES_KLAVIER].map(s => [s
 const teilausgabe = (nummern, eigene) =>
   [...nummern.split(' ').map(n => STUECK.get(+n)), ...eigene].sort((a, b) => a.jahr - b.jahr || a.nr - b.nr);
 const AUSGABEN = {
-  klassik: { name: 'Klassik', marke: 'CHitster', frage: 'Wann wurde das komponiert?', liste: KLASSIK },
-  opern: { name: 'Nur Opern', marke: 'CHitster Oper', frage: 'Wann kam das auf die Bühne?',
+  klassik: { name: 'Klassik', frage: 'Wann wurde das komponiert?', liste: KLASSIK },
+  opern: { name: 'Nur Opern', frage: 'Wann kam das auf die Bühne?',
            liste: teilausgabe(OPERN_AUS_STUECKE, NEUE_OPERN) },
-  klavier: { name: 'Nur Klavier', marke: 'CHitster Klavier', frage: 'Wann wurde das komponiert?',
+  klavier: { name: 'Nur Klavier', frage: 'Wann wurde das komponiert?',
              liste: teilausgabe(KLAVIER_AUS_STUECKE, NEUES_KLAVIER) },
 };
 const auswahl = (ausgabe, stufe) => AUSGABEN[ausgabe].liste.filter(s => s.stufe <= stufe);
@@ -314,8 +314,8 @@ function zeichneNamen() {
 $('namen').oninput = e => { namen[+e.target.id.slice(4)] = e.target.value; };
 $('namen').onclick = e => { const i = e.target.dataset.weg; if (i !== undefined) { namen.splice(+i, 1); zeichneNamen(); } };
 $('teamDazu').onclick = () => { namen.push('Team ' + (namen.length + 1)); zeichneNamen(); $('name' + (namen.length - 1)).select(); };
-$('ausgabe').innerHTML = $('druckAusgabe').innerHTML = Object.entries(AUSGABEN).map(([k, a]) => `<option value="${k}">${a.name}</option>`).join('');
-$('ausgabe').value = $('druckAusgabe').value = AUSGABEN[speicher.lies('ausgabe', '')] ? speicher.lies('ausgabe', '') : 'klassik';
+$('ausgabe').innerHTML = Object.entries(AUSGABEN).map(([k, a]) => `<option value="${k}">${a.name}</option>`).join('');
+$('ausgabe').value = AUSGABEN[speicher.lies('ausgabe', '')] ? speicher.lies('ausgabe', '') : 'klassik';
 function zeigeAusgabe() {
   const a = AUSGABEN[$('ausgabe').value], jahre = a.liste.map(s => s.jahr);
   $('frage').textContent = a.frage;
@@ -336,56 +336,10 @@ $('einstellungen').onsubmit = e => {
 $('neuesSpiel').onclick = () => { if (S?.phase === 'ende' || confirm('Laufendes Spiel verwerfen?')) AKTION.nochmal(); };
 $('zuRegeln').onclick = () => $('regeln').showModal();
 $('regelnZu').onclick = () => $('regeln').close();
-$('zuDruck').onclick = () => { location.hash = 'drucken'; };
 
-// ---------- Gescannte Karte: Adresse endet auf #k=Nummer ----------
-function zeigeKarte(nr) {
-  const s = STUECK.get(nr);
-  $('spiel').hidden = false; $('teams').innerHTML = ''; $('leiste').hidden = true; $('technik').hidden = false;
-  if (!s) { $('ansage').innerHTML = '<h1>Diese Karte gibt es nicht</h1>'; $('aktionen').innerHTML = ''; $('technik').hidden = true; return; }
-  $('ansage').innerHTML = '<h1>Wann war das?</h1><p>Karte in die Zeitleiste legen und erst dann umdrehen.</p>';
-  $('aktionen').innerHTML = '<button id="zeigeLoesung">Lösung zeigen</button>';
-  $('zeigeLoesung').onclick = () => { $('ansage').innerHTML = loesung(s); $('aktionen').innerHTML = ''; musik.zeige(true); };
-  musik.beiAusfall = () => melde('Keine Aufnahme dieses Stücks lässt sich gerade abspielen. Bitte eine andere Karte ziehen.');
-  musik.setze(s, false);
-}
-
-// ---------- Druckbögen: drei Spalten, vier Zeilen, Rückseiten spaltenweise gespiegelt ----------
-function basis() { return $('adresse').value.trim().replace(/#.*$/, ''); }
-function zeichneBoegen() {
-  fuelleStufen($('druckStufe'), $('druckAusgabe').value);
-  const b = basis(), a = AUSGABEN[$('druckAusgabe').value], k = auswahl($('druckAusgabe').value, +$('druckStufe').value), aus = [];
-  const hindernis = !/^https?:\/\/[^/]+\.[^/]+/.test(b) || /^https?:\/\/localhost\b/.test(b) ? 'Unter dieser Adresse erreicht kein Handy das Spiel. Lege den Ordner auf einen Webserver und trage dessen Adresse ein.'
-    : NACKTE_IP.test(b) ? 'Unter einer IP-Adresse sperrt YouTube die meisten Aufnahmen. Trage einen Rechnernamen ein.' : '';
-  $('drucken').disabled = !!hindernis;
-  $('adressHinweis').textContent = hindernis || 'Die Adresse steckt fest in den gedruckten Codes. Zieht das Spiel später um, funktionieren die Karten nicht mehr.';
-  for (let i = 0; i < k.length; i += 12) {
-    const teil = k.slice(i, i + 12); while (teil.length < 12) teil.push(null);
-    const vorn = teil.map(s => {
-      if (!s) return '<div class="feld vorn"></div>';
-      const q = qrcode(0, 'M'); q.addData(`${b}#k=${s.nr}`); q.make();
-      return `<div class="feld vorn">${q.createSvgTag({ cellSize: 4, margin: 0, scalable: true })}<i>${a.marke}</i></div>`;
-    });
-    const hinten = teil.map((_, j) => teil[Math.floor(j / 3) * 3 + 2 - j % 3]).map(s => !s ? '<div class="feld hinten"></div>'
-      : `<div class="feld hinten" style="background:${farbe(s.jahr)}"><strong>${esc(s.komponist)}</strong><b>${jahrText(s)}</b><span>${esc(s.werk)}${s.teil ? '<br>' + esc(s.teil) : ''}</span><i>${s.nr}</i></div>`);
-    aus.push(`<div class="bogen">${vorn.join('')}</div><div class="bogen">${hinten.join('')}</div>`);
-  }
-  $('boegen').innerHTML = aus.join('');
-}
-$('adresse').oninput = $('druckStufe').onchange = $('druckAusgabe').onchange = zeichneBoegen;
-$('drucken').onclick = () => { zeichneBoegen(); print(); };
-
-// ---------- Seitenwahl ----------
+// ---------- Startseite oder laufendes Spiel ----------
 function route() {
-  const h = location.hash.slice(1);
-  for (const id of ['start', 'spiel', 'druck']) $(id).hidden = true;
-  $('boegen').innerHTML = ''; $('neuesSpiel').hidden = true; musik.stopp(); melde('');
-  if (h.startsWith('k=')) return zeigeKarte(+h.slice(2));
-  if (h === 'drucken') {
-    $('druck').hidden = false;
-    $('adresse').value ||= location.protocol === 'file:' ? 'https://' : location.href.replace(/[#?].*$/, '').replace(/index\.html$/, '');
-    return zeichneBoegen();
-  }
+  $('start').hidden = $('spiel').hidden = $('neuesSpiel').hidden = true; musik.stopp(); melde('');
   musik.beiAusfall = () => {
     melde('Von diesem Stück lässt sich gerade keine Aufnahme abspielen.');
     if (S?.phase === 'hoeren') $('aktionen').innerHTML = '<button class="haupt" data-a="ersatz">Kostenlos ein anderes Stück ziehen</button>';
@@ -401,5 +355,4 @@ function route() {
     if (speicher.lies('youtube', false)) musik.lade();
   }
 }
-addEventListener('hashchange', route);
 route();

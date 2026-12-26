@@ -15,7 +15,6 @@
   <a class="marke" href="#">CHitster</a>
   <nav>
     <button class="leise" id="zuRegeln">Regeln</button>
-    <button class="leise" id="zuDruck">Karten drucken</button>
     <button class="leise" id="neuesSpiel" hidden>Neues Spiel</button>
   </nav>
 </header>
@@ -49,7 +48,7 @@
   </section>
 </main>
 
-<!-- Spiel und Abspielen einer gescannten Karte teilen sich die Bühne -->
+<!-- Spiel -->
 <main id="spiel" hidden>
   <div id="teams"></div>
   <section class="buehne">
@@ -80,24 +79,6 @@
   </section>
 </main>
 
-<!-- Druckbögen -->
-<main id="druck" hidden>
-  <section class="druckkopf">
-    <h1>Karten zum Ausdrucken</h1>
-    <p>Jeder Bogen hat vorn zwölf QR-Codes und hinten die Lösungen. Beidseitig drucken, über die <b>lange</b> Kante gewendet, Skalierung 100&nbsp;%, Hintergrundgrafiken an. Dann entlang der Linien schneiden.</p>
-    <label for="adresse">Adresse, unter der das Spiel erreichbar ist
-      <input id="adresse" type="url" spellcheck="false">
-    </label>
-    <p class="klein" id="adressHinweis"></p>
-    <div class="zeile">
-      <label for="druckAusgabe">Ausgabe <select id="druckAusgabe"></select></label>
-      <label for="druckStufe">Stücke <select id="druckStufe"></select></label>
-      <button class="haupt" id="drucken">Drucken</button>
-    </div>
-  </section>
-  <div id="boegen"></div>
-</main>
-
 <dialog id="regeln">
   <h2>Regeln</h2>
   <ol>
@@ -115,7 +96,6 @@
 <script src="stuecke.js"></script>
 <script src="opern.js"></script>
 <script src="klavier.js"></script>
-<script src="qrcode.js"></script>
 <script src="spiel.js"></script>
 </body>
 </html>
