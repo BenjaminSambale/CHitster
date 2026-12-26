@@ -39,6 +39,12 @@ const mischen = a => {
   return a;
 };
 const NACKTE_IP = /^https?:\/\/(\d+\.\d+\.\d+\.\d+|\[[0-9a-f:]+\])(:|\/|$)/i;
+// Gewichtetes Mischen: seltene Epochen kommen öfter dran als beim blinden Ziehen, aber nicht ständig.
+const mischeEpochen = nrn => {
+  const epoche = n => Math.floor(STUECK.get(n).jahr / 50), anzahl = {};
+  for (const n of nrn) anzahl[epoche(n)] = (anzahl[epoche(n)] || 0) + 1;
+  return nrn.map(n => [-Math.log(1 - Math.random()) * Math.sqrt(anzahl[epoche(n)]), n]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+};
 const jahrText = s => (s.um ? '<small>um </small>' : '') + s.jahr;
 
 // ---------- Speicher ----------
@@ -131,6 +137,8 @@ const musik = {
       if (this.falscheAufnahme() && this.versuch < this.stueck.videos.length) this.stelleBereit(); else { this.player.playVideo(); this.warte(); }
     }
   },
+  pause() { clearTimeout(this.uhr); this.gewuenscht = false; if (this.bereit) this.player.pauseVideo(); },
+  fort() { if (!this.spielt) this.umschalten(); },
   springe(sek) {
     if (!this.bereit) return;
     this.gewuenscht = true;
@@ -152,8 +160,8 @@ const loesung = s => `<div class="loesung">
 
 // ---------- Spiel ----------
 let S = speicher.lies('spiel', null);
-if (S) S.ausgabe ??= 'klassik';
-if (S && ![...S.stapel, ...S.teams.flatMap(t => t.karten)].every(n => STUECK.has(n))) S = null;
+if (S) { S.ausgabe ??= 'klassik'; S.modus ??= 'original'; }
+if (S && ![...S.stapel, ...(S.leiste || []), ...S.teams.flatMap(t => t.karten)].every(n => STUECK.has(n))) S = null;
 const MAXCHIPS = 5;
 const sichere = () => speicher.schreib('spiel', S);
 const team = () => S.teams[S.dran];
@@ -168,30 +176,38 @@ function sortiereEin(karten, nr) {
   if (p < 0) p = karten.length;
   karten.splice(p, 0, nr);
 }
+// Beschreibung der Lücke p
+function wo(karten, p) {
+  const l = p ? STUECK.get(karten[p - 1]).jahr : null, r = p < karten.length ? STUECK.get(karten[p]).jahr : null;
+  return l === null ? `vor ${r}` : r === null ? `nach ${l}` : `zwischen ${l} und ${r}`;
+}
+const mischeStapel = nrn => S.modus === 'original' ? mischen(nrn) : mischeEpochen(nrn);
 function ziehe() {
   if (!S.stapel.length) {
-    const belegt = new Set(S.teams.flatMap(t => t.karten));
-    S.stapel = mischen(auswahl(S.ausgabe, S.stufe).map(s => s.nr).filter(n => !belegt.has(n)));
+    const belegt = new Set([...(S.leiste || []), ...S.teams.flatMap(t => t.karten)]);
+    S.stapel = mischeStapel(auswahl(S.ausgabe, S.stufe).map(s => s.nr).filter(n => !belegt.has(n)));
   }
   const nr = S.stapel.pop();
   const gehoert = speicher.lies('gehoert', []);
   speicher.schreib('gehoert', [...gehoert.filter(n => n !== nr), nr]);
   return nr;
 }
-function neuesSpiel(namen, ziel, stufe, ausgabe = 'klassik') {
+function neuesSpiel(namen, ziel, stufe, ausgabe = 'klassik', modus = 'original') {
   // zuletzt Gehörtes kommt nach unten in den Stapel
   const gehoert = new Set(speicher.lies('gehoert', []));
-  const nrn = mischen(auswahl(ausgabe, stufe).map(s => s.nr));
-  S = { teams: namen.map(name => ({ name, karten: [], chips: 2 })), ziel, stufe, ausgabe, dran: 0, runde: 1,
-        stapel: [...nrn.filter(n => gehoert.has(n)), ...nrn.filter(n => !gehoert.has(n))] };
-  for (const t of S.teams) t.karten.push(ziehe());
+  S = { modus, teams: namen.map(name => ({ name, karten: [], chips: 2, punkte: 0 })), ziel, stufe, ausgabe, dran: 0, runde: 1 };
+  const nrn = mischeStapel(auswahl(ausgabe, stufe).map(s => s.nr));
+  S.stapel = [...nrn.filter(n => gehoert.has(n)), ...nrn.filter(n => !gehoert.has(n))];
+  if (modus === 'original') for (const t of S.teams) t.karten.push(ziehe()); else MODI[modus].start();
   neuerZug(true);
 }
 function neuerZug(sofort) {
-  Object.assign(S, { phase: 'hoeren', nr: ziehe(), platz: null, einspruch: [], waehlt: null, benannt: false, hinweis: '' });
+  Object.assign(S, { phase: 'hoeren', nr: ziehe() },
+    S.modus === 'original' ? { platz: null, einspruch: [], waehlt: null, benannt: false } : MODI[S.modus].zug());
   sichere(); musik.setze(STUECK.get(S.nr), sofort); zeichne();
 }
 function waehleLuecke(p) {
+  if (S.modus !== 'original') return MODI[S.modus].luecke(p);
   if (S.phase !== 'hoeren') return;
   if (S.waehlt !== null) {
     if (p === S.platz || S.einspruch.some(e => e.platz === p)) return;
@@ -250,9 +266,7 @@ function zeichneLeiste() {
       if (e) h += `<button class="luecke einspruch" disabled>${esc(S.teams[e.team].name)}</button>`;
       else if (p === S.platz) h += `<button class="luecke gewaehlt" ${S.waehlt !== null ? 'disabled' : ''} data-p="${p}">hierhin</button>`;
       else {
-        const l = p ? STUECK.get(karten[p - 1]).jahr : null, r = p < karten.length ? STUECK.get(karten[p]).jahr : null;
-        const wo = l === null ? `vor ${r}` : r === null ? `nach ${l}` : `zwischen ${l} und ${r}`;
-        h += `<button class="luecke" data-p="${p}" aria-label="${wo} einsortieren" title="${wo}">+</button>`;
+        h += `<button class="luecke" data-p="${p}" aria-label="${wo(karten, p)} einsortieren" title="${wo(karten, p)}">+</button>`;
       }
     } else if (zeigeFalsch && p === S.platz) h += zeichneKarte(S.nr, 'falsch') + '<span class="luecke" aria-hidden="true" style="border:0;width:6px"></span>';
     else h += '<button class="luecke" disabled aria-hidden="true"></button>';
@@ -264,11 +278,12 @@ function zeichneLeiste() {
   $('leisteTitel').textContent = `Zeitleiste von ${t.name}`;
 }
 function zeichne() {
+  $('spiel').dataset.modus = S.modus;
+  if (S.modus !== 'original') return zeichneModus();
   $('teams').innerHTML = S.teams.map((t, i) => `<div class="team ${i === S.dran && S.phase !== 'ende' ? 'dran' : ''}"><b>${esc(t.name)}</b>
     <small>${t.karten.length} von ${S.ziel} Karten <span class="chips" role="img" aria-label="${t.chips} Chips">${'<i></i>'.repeat(t.chips)}</span></small></div>`).join('');
   const t = team(), s = STUECK.get(S.nr);
   let an = '', ak = '';
-  const knopf = (a, text, haupt, aus) => `<button data-a="${a}" class="${haupt ? 'haupt' : ''}" ${aus ? 'disabled' : ''}>${text}</button>`;
   if (S.phase === 'hoeren') {
     if (S.waehlt !== null) {
       an = `<h1>${esc(S.teams[S.waehlt].name)} erhebt Einspruch</h1><p>Wählt unten eine andere Lücke in der Zeitleiste von ${esc(t.name)}.</p>`;
@@ -276,7 +291,7 @@ function zeichne() {
     } else {
       an = `<h1>${esc(t.name)} ist dran</h1><p>${S.platz === null ? 'Wohin gehört dieses Stück? Tippt unten auf eine Lücke.' : S.einspruch.length ? 'Der Einspruch steht. Jetzt auflösen.' : 'Die Lücke lässt sich bis zum Auflösen ändern.'}</p>`;
       if (S.platz !== null) {
-        ak += knopf('aufloesen', 'Auflösen', true);
+        ak += knopf('aufloesen', 'Auflösen', 'haupt');
         const frei = t.karten.length - S.einspruch.length;   // Lücken, die noch niemand gewählt hat
         S.teams.forEach((x, i) => { if (i !== S.dran && x.chips > 0 && frei > 0 && !S.einspruch.some(e => e.team === i)) ak += `<button data-e="${i}">Einspruch ${esc(x.name)}</button>`; });
       }
@@ -286,11 +301,11 @@ function zeichne() {
     const g = S.gewinner === null ? null : S.teams[S.gewinner].name, sieg = siegerNr() >= 0;
     const urteil = S.gekauft ? 'Gekauft' : S.richtig ? 'Richtig einsortiert' : g ? `Leider falsch, die Karte geht an ${esc(g)}` : 'Leider falsch';
     an = `<p class="urteil">${urteil}${sieg ? `. ${S.teams.length > 1 ? esc(S.teams[siegerNr()].name) + ' gewinnt!' : 'Geschafft!'}` : ''}</p>` + loesung(s);
-    ak = knopf('weiter', sieg ? 'Zum Ergebnis' : S.teams.length > 1 ? 'Nächstes Team' : 'Nächstes Stück', true);
+    ak = knopf('weiter', sieg ? 'Zum Ergebnis' : S.teams.length > 1 ? 'Nächstes Team' : 'Nächstes Stück', 'haupt');
     if (!S.gekauft && !sieg) ak += knopf('benannt', S.benannt ? 'Chip gutgeschrieben' : t.chips >= MAXCHIPS ? 'Schon fünf Chips (Maximum)' : 'Komponist und Werk genannt (+1 Chip)', false, S.benannt || t.chips >= MAXCHIPS);
   } else if (S.phase === 'ende') {
     an = `<h1>${S.teams.length > 1 ? esc(t.name) + ' gewinnt!' : 'Geschafft!'}</h1><p>${S.teams.length > 1 ? `Nach ${S.runde} Runden mit` : `${S.runde} Stücke gebraucht für`} ${t.karten.length} Karten.</p>`;
-    ak = knopf('nochmal', 'Neues Spiel', true);
+    ak = knopf('nochmal', 'Neues Spiel', 'haupt');
   }
   $('ansage').innerHTML = an; $('aktionen').innerHTML = ak;
   $('technik').hidden = S.phase === 'ende';
@@ -300,7 +315,10 @@ function zeichne() {
 }
 $('aktionen').onclick = e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
-  if (b.dataset.a) { melde(''); (AKTION[b.dataset.a])(); }
+  if (b.dataset.a) {
+    const eigene = S.modus === 'original' ? {} : { ...MODUS_AKTION, ...MODI[S.modus].aktion };
+    melde(''); (eigene[b.dataset.a] || AKTION[b.dataset.a])(b.dataset.w === undefined ? undefined : +b.dataset.w);
+  }
   if (b.dataset.e) { S.waehlt = +b.dataset.e; sichere(); zeichne(); }
 };
 $('zeitleiste').onclick = e => { const b = e.target.closest('button[data-p]'); if (b && !b.disabled) waehleLuecke(+b.dataset.p); };
@@ -316,22 +334,31 @@ $('namen').onclick = e => { const i = e.target.dataset.weg; if (i !== undefined)
 $('teamDazu').onclick = () => { namen.push('Team ' + (namen.length + 1)); zeichneNamen(); $('name' + (namen.length - 1)).select(); };
 $('ausgabe').innerHTML = Object.entries(AUSGABEN).map(([k, a]) => `<option value="${k}">${a.name}</option>`).join('');
 $('ausgabe').value = AUSGABEN[speicher.lies('ausgabe', '')] ? speicher.lies('ausgabe', '') : 'klassik';
+const modus = () => document.querySelector('input[name=modus]:checked').value;
+function zeigeModus() {
+  const m = MODI[modus()];
+  $('erklaerung').textContent = m.erklaerung; $('zielText').textContent = m.zielText;
+  $('ziel').innerHTML = m.ziele.map(z => `<option ${z === m.ziel ? 'selected' : ''}>${z}</option>`).join('');
+  zeigeAusgabe();
+}
 function zeigeAusgabe() {
   const a = AUSGABEN[$('ausgabe').value], jahre = a.liste.map(s => s.jahr);
-  $('frage').textContent = a.frage;
+  $('frage').textContent = MODI[modus()].frage || a.frage;
   $('spanne').innerHTML = `${Math.min(...jahre)}<br>bis<br>${Math.max(...jahre)}`;
   fuelleStufen($('stufe'), $('ausgabe').value);
 }
 $('ausgabe').onchange = zeigeAusgabe;
-zeigeAusgabe();
+for (const r of document.querySelectorAll('input[name=modus]')) { r.checked = r.value === speicher.lies('modus', 'original'); r.onchange = zeigeModus; }
+if (!document.querySelector('input[name=modus]:checked')) document.querySelector('input[name=modus]').checked = true;
+zeigeModus();
 $('stufe').value = speicher.lies('stufe', 1);
 $('einstellungen').onsubmit = e => {
   e.preventDefault();
   namen = namen.map((n, i) => n.trim() || 'Team ' + (i + 1));
-  speicher.schreib('namen', namen); speicher.schreib('stufe', +$('stufe').value); speicher.schreib('ausgabe', $('ausgabe').value);
+  speicher.schreib('namen', namen); speicher.schreib('stufe', +$('stufe').value); speicher.schreib('ausgabe', $('ausgabe').value); speicher.schreib('modus', modus());
   speicher.schreib('youtube', true);   // der Hinweis auf YouTube steht unter dem Startknopf
   $('start').hidden = true; $('spiel').hidden = false; melde('');
-  neuesSpiel(namen, +$('ziel').value, +$('stufe').value, $('ausgabe').value);
+  neuesSpiel(namen, +$('ziel').value, +$('stufe').value, $('ausgabe').value, modus());
 };
 $('neuesSpiel').onclick = () => { if (S?.phase === 'ende' || confirm('Laufendes Spiel verwerfen?')) AKTION.nochmal(); };
 $('zuRegeln').onclick = () => $('regeln').showModal();

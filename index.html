@@ -27,7 +27,13 @@
     <div class="plakat" aria-hidden="true"><div class="platte dreht"><span id="spanne"></span></div></div>
     <form id="einstellungen">
       <h1 id="frage">Wann wurde das komponiert?</h1>
-      <p>Stück hören, in die eigene Zeitleiste einsortieren, auflösen. Wer zuerst genug Karten richtig gelegt hat, gewinnt.</p>
+      <fieldset class="modi">
+        <legend>Spielart</legend>
+        <label><input type="radio" name="modus" value="original" checked> Original</label>
+        <label><input type="radio" name="modus" value="zusammen"> Alle zusammen</label>
+        <label><input type="radio" name="modus" value="stopp"> Stopp!</label>
+      </fieldset>
+      <p id="erklaerung"></p>
       <fieldset>
         <legend>Wer spielt mit?</legend>
         <div id="namen"></div>
@@ -35,8 +41,8 @@
       </fieldset>
       <div class="zeile">
         <label for="ausgabe">Ausgabe <select id="ausgabe"></select></label>
-        <label for="ziel">Karten zum Sieg
-          <select id="ziel"><option>5</option><option>7</option><option selected>10</option><option>15</option></select>
+        <label for="ziel"><span id="zielText">Karten zum Sieg</span>
+          <select id="ziel"></select>
         </label>
         <label for="stufe">Stücke
           <select id="stufe"></select>
@@ -81,6 +87,7 @@
 
 <dialog id="regeln">
   <h2>Regeln</h2>
+  <h3>Original</h3>
   <ol>
     <li>Jedes Team beginnt mit einer offenen Karte und zwei Chips.</li>
     <li>Wer dran ist, hört ein Stück und wählt die Lücke in der eigenen Zeitleiste, in die es gehört. Gleiche Jahre dürfen in beliebiger Reihenfolge liegen.</li>
@@ -89,6 +96,21 @@
     <li>Ein Chip tauscht das Stück aus, drei Chips kaufen eine Karte ohne Raten.</li>
     <li>Wer zuerst die nötige Zahl an Karten hat, gewinnt sofort, auch durch einen Einspruch.</li>
   </ol>
+  <h3>Alle zusammen</h3>
+  <ol>
+    <li>Es gibt eine Zeitleiste für alle. Alle hören dasselbe Stück und zeigen auf Kommando gleichzeitig auf eine Lücke.</li>
+    <li>Der Spielmaster trägt die Lücken nacheinander ein und löst auf. Mehrere Teams dürfen dieselbe Lücke wählen.</li>
+    <li>Jede richtige Lücke bringt einen Punkt. Die Karte bleibt in jedem Fall liegen.</li>
+    <li>Wer zuerst genug Punkte hat, gewinnt. Bei Gleichstand geht es weiter, bis ein Team allein vorn liegt.</li>
+  </ol>
+  <h3>Stopp!</h3>
+  <ol>
+    <li>Wer das Stück erkennt, ruft. Der Spielmaster drückt Stopp und tippt das Team an, das zuerst gerufen hat.</li>
+    <li>Das Team nennt Komponist und Werk laut. Der einzelne Satz oder die Arie muss nicht stimmen.</li>
+    <li>Beides richtig bringt drei Punkte, nur Komponist oder nur Werk einen. Ist beides falsch, kostet es einen Punkt.</li>
+    <li>Ab drei Teams setzt nach einem Treffer für ein Stück aus, wer die Punkte geholt hat.</li>
+  </ol>
+  <h3>Jahreszahlen</h3>
   <p>Es zählt das Jahr der Vollendung, bei Opern, Balletten und Schauspielmusik das der Uraufführung und sonst der Erstdruck. „Um“ steht vor ungefähren Jahren. Stücke ohne brauchbare Datierung fehlen, etwa Pachelbels Kanon und die Toccata d-Moll BWV 565.</p>
   <button class="haupt" id="regelnZu">Schließen</button>
 </dialog>
@@ -96,6 +118,7 @@
 <script src="stuecke.js"></script>
 <script src="opern.js"></script>
 <script src="klavier.js"></script>
+<script src="modi.js"></script>
 <script src="spiel.js"></script>
 </body>
 </html>

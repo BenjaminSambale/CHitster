@@ -53,6 +53,15 @@ legend { font-weight: 600; padding: 0 0 6px; }
 .name { display: flex; gap: 8px; margin-bottom: 8px; }
 .name input { flex: 1; max-width: 340px; }
 .zeile { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin-bottom: 24px; }
+.modi { display: flex; flex-wrap: wrap; margin: 20px 0 0; }
+.modi label { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; background: #7a3a5e; cursor: pointer; margin-right: 2px; }
+.modi label:first-of-type { border-radius: 6px 0 0 6px; }
+.modi label:last-of-type { border-radius: 0 6px 6px 0; }
+.modi label:hover { background: #8d4a70; }
+.modi label:has(:checked) { background: var(--hell); color: var(--tinte); }
+.modi label:has(:focus-visible) { outline: 3px solid var(--gelb); outline-offset: 2px; }
+.modi input { position: absolute; opacity: 0; pointer-events: none; }
+#erklaerung { min-height: 4.5em; }
 #los { font-size: 19px; padding: 12px 32px; }
 
 /* Teams */
@@ -85,7 +94,12 @@ legend { font-weight: 600; padding: 0 0 6px; }
 .loesung .notiz { color: var(--matt); font-size: 15px; }
 .urteil { font-weight: 700; color: var(--gelb); }
 .tasten, #aktionen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
-#aktionen p { width: 100%; margin: 6px 0 0; }
+.umbruch { width: 100%; height: 0; }
+button.riesig { font: 800 34px/1 var(--titel); padding: 22px 56px; }
+button.aktiv { background: var(--hell); color: var(--tinte); }
+.pult { display: flex; flex-direction: column; }
+[data-modus=stopp] #technik { order: 1; }
+[data-modus=stopp] #abspielen { background: #7a3a5e; color: var(--hell); }
 
 /* Zeitleiste */
 #leiste { background: var(--tief); padding: 20px 0 28px; }
@@ -99,13 +113,14 @@ legend { font-weight: 600; padding: 0 0 6px; }
 .karte.neu { outline: 4px solid var(--gelb); outline-offset: 2px; }
 .karte.falsch { outline: 4px solid #ff8f7a; outline-offset: 2px; opacity: .75; }
 .luecke { flex: none; width: 52px; margin: 0 6px; padding: 0; background: none; border: 2px dashed #8d4a70; color: var(--matt); font-size: 22px; border-radius: 6px; }
-.luecke:hover:not(:disabled) { background: #6b2a4d; border-color: var(--gelb); color: var(--gelb); }
+.luecke:hover:not(:disabled, .gewaehlt) { background: #6b2a4d; border-color: var(--gelb); color: var(--gelb); }
 .luecke:disabled { opacity: 1; border-color: transparent; color: transparent; width: 10px; margin: 0; }
 .luecke.gewaehlt, .luecke.gewaehlt:disabled { width: 104px; margin: 0 6px; border: 0; background: var(--gelb); color: var(--tinte); font-weight: 700; font-size: 15px; line-height: 1.2; opacity: 1; }
 .luecke.einspruch, .luecke.einspruch:disabled { width: 104px; margin: 0 6px; border: 0; background: #f08a6b; color: var(--tinte); font-weight: 700; font-size: 15px; line-height: 1.2; opacity: 1; }
 
 dialog { background: var(--hell); color: var(--tinte); border: 0; border-radius: 10px; padding: clamp(20px, 4vw, 40px); max-width: 680px; width: calc(100% - 32px); }
 dialog::backdrop { background: #1b0412cc; }
+dialog h3 { margin: 24px 0 0; font-size: 18px; }
 dialog li { margin: 8px 0; }
 dialog ol { padding-left: 1.3em; }
 
