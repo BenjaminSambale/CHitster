@@ -6,14 +6,14 @@
 const KLAVIER_AUS_STUECKE = '22 28 47 48 63 73 83 84 88 94 101 106 117 119 125 126 129 130 132 133 134 136 137 147 148 149 151 154 158 181 217 225 227 230 235 250 257 264 271 272 275 279 282 285 294 299 309';
 
 const KLAVIER = String.raw`
-2001 | 1733 | Georg Friedrich Händel | Suite d-Moll HWV 437 | Sarabande | 1 | mj3D_Vyb114 Ab61sB462UY | Erstdruck 1733, wohl viel früher komponiert. Bekannt aus „Barry Lyndon“
+2001 | 1733 | Georg Friedrich Händel | Suite d-Moll HWV 437 | Sarabande | 0 | mj3D_Vyb114 Ab61sB462UY | Erstdruck 1733, wohl viel früher komponiert. Bekannt aus „Barry Lyndon“
 2002 | 1720 | Georg Friedrich Händel | Suite Nr. 5 E-Dur | Air und Variationen („The Harmonious Blacksmith“) | 1 | bNzVz5byPqk h1IxYlNGbeo | Erstdruck 1720
 2003 | ~1720 | Johann Sebastian Bach | Chromatische Fantasie und Fuge d-Moll | Fantasie | 2 | vXiFUhwzY0E RehxBshvvAE |
 2004 | 1722 | François Couperin | Troisième livre de pièces de clavecin | Le tic-toc-choc | 2 | lh8XnnmpOFE wPWMlozkn58 | Erstdruck 1722
 2005 | 1723 | Johann Sebastian Bach | Inventionen und Sinfonien | Invention Nr. 8 F-Dur | 1 | M6Majq8p89M FcIqoovAUgs |
 2006 | ~1723 | Johann Sebastian Bach | Französische Suite Nr. 5 G-Dur | Gigue | 2 | AcXH_PopobA 4_m0QdFpY6E |
 2007 | 1724 | Jean-Philippe Rameau | Pièces de clavecin | Le rappel des oiseaux | 2 | NqP8sR0u49w 4pjR6V3mzGI |
-2008 | 1725 | Christian Petzold | Menuett G-Dur | | 1 | 9W6RrBBZOQo LPpfXF4RYXA | Im Notenbüchlein für Anna Magdalena Bach, lange Bach zugeschrieben
+2008 | 1725 | Christian Petzold | Menuett G-Dur | | 0 | 9W6RrBBZOQo LPpfXF4RYXA | Im Notenbüchlein für Anna Magdalena Bach, lange Bach zugeschrieben
 2009 | ~1728 | Jean-Philippe Rameau | Nouvelles suites de pièces de clavecin | Gavotte et six doubles | 2 | cw65rMV2MNw Jr2j95tW5To |
 2010 | 1735 | Johann Sebastian Bach | Italienisches Konzert F-Dur | 3. Satz: Presto | 1 | rbPpllHJyos fJSIi3AW-hA | Erstdruck 1735
 2011 | 1735 | Louis-Claude Daquin | Le coucou | | 1 | 3ZdWqsxIlP8 ALmnG7i05LE | Erstdruck 1735
@@ -23,39 +23,39 @@ const KLAVIER = String.raw`
 2015 | ~1766 | Carl Philipp Emanuel Bach | Solfeggietto c-Moll | | 1 | z43_5wyqcc0 qhaix_WJv9k |
 2016 | 1778 | Wolfgang Amadeus Mozart | Klaviersonate Nr. 8 a-Moll | 1. Satz: Allegro maestoso | 1 | ePXvvybs4HE xvMoRyOIanw |
 2017 | 1780 | Joseph Haydn | Klaviersonate D-Dur Hob. XVI:37 | 1. Satz: Allegro con brio | 2 | e7DMLKcZZBY jeAFotj-wls | Erstdruck 1780
-2018 | ~1781 | Wolfgang Amadeus Mozart | Variationen über „Ah, vous dirai-je, maman“ | | 1 | d3O-gIqJ0Tc 7FU189_fW7Q |
+2018 | ~1781 | Wolfgang Amadeus Mozart | Variationen über „Ah, vous dirai-je, maman“ | | 0 | d3O-gIqJ0Tc 7FU189_fW7Q |
 2019 | ~1782 | Wolfgang Amadeus Mozart | Fantasie d-Moll | | 1 | DtqksS6pyV0 vn9Sffjo4WU |
 2020 | 1785 | Wolfgang Amadeus Mozart | Fantasie c-Moll | | 2 | ueuYhoHkr5g GSbj5hkn18g |
 2021 | 1787 | Wolfgang Amadeus Mozart | Rondo a-Moll | | 2 | 7nVrJ3K6q-A 5ozrQpOGrlE |
 2022 | 1793 | Joseph Haydn | Andante con variazioni f-Moll | | 2 | qjXBJiByRYQ FVrJJVpC2eA |
 2023 | 1794 | Joseph Haydn | Klaviersonate Es-Dur Hob. XVI:52 | 1. Satz: Allegro | 2 | SvPzGqZhcJk Zpmwx8MVz_w |
 2024 | 1795 | Ludwig van Beethoven | Klaviersonate Nr. 1 f-Moll | 1. Satz: Allegro | 2 | 20rEfW9sf1o 7tvCjO8ZdJU |
-2025 | ~1795 | Ludwig van Beethoven | Rondo a capriccio („Die Wut über den verlorenen Groschen“) | | 1 | 6mf3ACbsq6M h9vhk-cNwv4 |
-2026 | 1796 | Ludwig van Beethoven | Menuett G-Dur WoO 10 Nr. 2 | | 1 | ji12S3EmKZs 2xCc5ZHj3mc |
-2027 | 1797 | Muzio Clementi | Sonatine C-Dur op. 36 Nr. 1 | 1. Satz: Allegro | 1 | axNkwfGcAz4 ZCdK5mIxrpg |
-2028 | 1801 | Ludwig van Beethoven | Klaviersonate Nr. 14 cis-Moll „Mondschein“ | 3. Satz: Presto agitato | 1 | EJMjkaMxEFg JyO8iFLFqec |
+2025 | ~1795 | Ludwig van Beethoven | Rondo a capriccio („Die Wut über den verlorenen Groschen“) | | 0 | 6mf3ACbsq6M h9vhk-cNwv4 |
+2026 | 1796 | Ludwig van Beethoven | Menuett G-Dur WoO 10 Nr. 2 | | 0 | ji12S3EmKZs 2xCc5ZHj3mc |
+2027 | 1797 | Muzio Clementi | Sonatine C-Dur op. 36 Nr. 1 | 1. Satz: Allegro | 0 | axNkwfGcAz4 ZCdK5mIxrpg |
+2028 | 1801 | Ludwig van Beethoven | Klaviersonate Nr. 14 cis-Moll „Mondschein“ | 3. Satz: Presto agitato | 0 | EJMjkaMxEFg JyO8iFLFqec |
 2029 | 1801 | Ludwig van Beethoven | Klaviersonate Nr. 12 As-Dur | 3. Satz: Trauermarsch | 2 | Xz32x4UzVn8 CgymXjaMF1o |
-2030 | 1802 | Ludwig van Beethoven | Klaviersonate Nr. 17 d-Moll „Der Sturm“ | 3. Satz: Allegretto | 1 | G9MlGeLtOnU HSnya10u02Y |
-2031 | ~1805 | Ludwig van Beethoven | Klaviersonate Nr. 23 f-Moll „Appassionata“ | 3. Satz: Allegro ma non troppo | 1 | jMu3bwZ94e8 Zbx2HGX9iRE |
+2030 | 1802 | Ludwig van Beethoven | Klaviersonate Nr. 17 d-Moll „Der Sturm“ | 3. Satz: Allegretto | 0 | G9MlGeLtOnU HSnya10u02Y |
+2031 | ~1805 | Ludwig van Beethoven | Klaviersonate Nr. 23 f-Moll „Appassionata“ | 3. Satz: Allegro ma non troppo | 0 | jMu3bwZ94e8 Zbx2HGX9iRE |
 2032 | 1810 | Ludwig van Beethoven | Klaviersonate Nr. 26 Es-Dur „Les Adieux“ | 1. Satz: Das Lebewohl | 2 | 1XnGHysWg5A jyspHWM8AZ4 |
 2033 | 1812 | John Field | Nocturne Nr. 1 Es-Dur | | 2 | 2YJXgmLXTew vZ8JxiP5S3U | Erstdruck 1812
-2034 | ~1818 | Franz Schubert | Militärmarsch Nr. 1 D-Dur (vierhändig) | | 1 | YBzreDVXpbE lo_lD4DMVMs |
-2035 | 1819 | Carl Maria von Weber | Aufforderung zum Tanz (Klavierfassung) | | 1 | te9iH8h_pkc PNNQpgw9B7U |
+2034 | ~1818 | Franz Schubert | Militärmarsch Nr. 1 D-Dur (vierhändig) | | 0 | YBzreDVXpbE lo_lD4DMVMs |
+2035 | 1819 | Carl Maria von Weber | Aufforderung zum Tanz (Klavierfassung) | | 0 | te9iH8h_pkc PNNQpgw9B7U |
 2036 | 1820 | Ludwig van Beethoven | Klaviersonate Nr. 30 E-Dur | 1. Satz: Vivace ma non troppo | 2 | 8Qqr7U0vImk y4H_Bp3K6n4 |
 2037 | 1821 | Ludwig van Beethoven | Klaviersonate Nr. 31 As-Dur | 1. Satz: Moderato cantabile | 2 | q9iVIOE3abI FoaMO5NXLts |
 2038 | 1822 | Franz Schubert | Wanderer-Fantasie C-Dur | 1. Satz: Allegro con fuoco | 1 | l03tRdPgrHo t_VRpWKsegM |
-2039 | 1823 | Franz Schubert | Moment musical Nr. 3 f-Moll | | 1 | XNbw8pqWXo8 6wPpQcYX6bY |
+2039 | 1823 | Franz Schubert | Moment musical Nr. 3 f-Moll | | 0 | XNbw8pqWXo8 6wPpQcYX6bY |
 2040 | 1823 | Ludwig van Beethoven | Diabelli-Variationen | Thema | 2 | dSqHevoZUkc 94H8CsNo_a0 |
-2041 | 1827 | Franz Schubert | Impromptu Es-Dur op. 90 Nr. 2 | | 1 | iDuir7-dJd0 zj_7gQK9kls |
+2041 | 1827 | Franz Schubert | Impromptu Es-Dur op. 90 Nr. 2 | | 0 | iDuir7-dJd0 zj_7gQK9kls |
 2042 | 1827 | Franz Schubert | Impromptu As-Dur op. 90 Nr. 4 | | 1 | WbtzTNgJXNE Xms2oRZtjnM |
 2043 | 1828 | Franz Schubert | Klaviersonate B-Dur D 960 | 1. Satz: Molto moderato | 1 | Z1kRFDA7orU VNgYgyUR_PU |
 2044 | 1828 | Franz Schubert | Klaviersonate A-Dur D 959 | 2. Satz: Andantino | 2 | AwLMMBmn-Sw fubKC4TNi2g |
 2045 | 1830 | Felix Mendelssohn Bartholdy | Rondo capriccioso | | 2 | 6KMgg-_MO1w OtDJ4icLgwE |
-2046 | 1830 | Frédéric Chopin | Nocturne cis-Moll op. posth. | | 1 | aALwtr2ZlKM 6xQ0QnbpTi4 | Bekannt aus „Der Pianist“
+2046 | 1830 | Frédéric Chopin | Nocturne cis-Moll op. posth. | | 0 | aALwtr2ZlKM 6xQ0QnbpTi4 | Bekannt aus „Der Pianist“
 2047 | 1830 | Frédéric Chopin | Etüde Ges-Dur op. 10 Nr. 5 („Schwarze Tasten“) | | 1 | RdKb100Wvis 8tcnuRsfgUQ |
 2048 | 1831 | Robert Schumann | Papillons | Introduktion und Nr. 1 | 2 | MaokRw1K0tM 2vtxd36zciM |
-2049 | 1832 | Frédéric Chopin | Etüde E-Dur op. 10 Nr. 3 | | 1 | 8KopXqfZVXI DDxOSzG5UII |
-2050 | 1833 | Frédéric Chopin | Grande valse brillante Es-Dur op. 18 | | 1 | -3AXXAkaxJg LG-E4PVGQSI |
+2049 | 1832 | Frédéric Chopin | Etüde E-Dur op. 10 Nr. 3 | | 0 | 8KopXqfZVXI DDxOSzG5UII |
+2050 | 1833 | Frédéric Chopin | Grande valse brillante Es-Dur op. 18 | | 0 | -3AXXAkaxJg LG-E4PVGQSI |
 2051 | 1833 | Frédéric Chopin | Mazurka a-Moll op. 17 Nr. 4 | | 2 | idbaPu1gDPg vmLvpJySb50 |
 2052 | 1835 | Robert Schumann | Carnaval | Préambule | 2 | gc1eycBIMTM i2_U43SAO7s |
 2053 | 1836 | Frédéric Chopin | Etüde As-Dur op. 25 Nr. 1 („Äolsharfe“) | | 1 | ggSD_trvwNs 7MxFWmr8Wck |
@@ -63,34 +63,34 @@ const KLAVIER = String.raw`
 2055 | 1836 | Clara Schumann | Soirées musicales | Notturno F-Dur | 2 | 4pNAnS5Po4g c-5kH-HaxpA |
 2056 | 1837 | Robert Schumann | Fantasiestücke op. 12 | Aufschwung | 1 | 0gwqfg9tjf4 BP2EkdW6JFA |
 2057 | 1837 | Frédéric Chopin | Scherzo Nr. 2 b-Moll | | 1 | 3nPS6tGPJ24 s5B_dJo-igU |
-2058 | 1838 | Robert Schumann | Kinderszenen | Von fremden Ländern und Menschen | 1 | T34Wxq0SLNA cMfhJ15oUkk |
+2058 | 1838 | Robert Schumann | Kinderszenen | Von fremden Ländern und Menschen | 0 | T34Wxq0SLNA cMfhJ15oUkk |
 2059 | 1838 | Robert Schumann | Kreisleriana | Nr. 1: Äußerst bewegt | 2 | T_cKFmT9nzM hglxQoHnbV4 |
-2060 | 1838 | Frédéric Chopin | Polonaise A-Dur op. 40 Nr. 1 („Militaire“) | | 1 | F_e9WGmZf7k hbnunexhlXM |
-2061 | 1839 | Frédéric Chopin | Préludes op. 28 | Prélude e-Moll | 1 | gco_v-jm_68 YSkoPEVQ4VE |
+2060 | 1838 | Frédéric Chopin | Polonaise A-Dur op. 40 Nr. 1 („Militaire“) | | 0 | F_e9WGmZf7k hbnunexhlXM |
+2061 | 1839 | Frédéric Chopin | Préludes op. 28 | Prélude e-Moll | 0 | gco_v-jm_68 YSkoPEVQ4VE |
 2062 | 1841 | Frédéric Chopin | Nocturne c-Moll op. 48 Nr. 1 | | 1 | 2GCUvYuB5gY KVrZftB476Q |
 2063 | 1841 | Felix Mendelssohn Bartholdy | Variations sérieuses | | 2 | E-OxpNvw2-M T2pMmhhH4cI |
-2064 | 1842 | Felix Mendelssohn Bartholdy | Lieder ohne Worte | Frühlingslied | 1 | hJMB3S3aCJ4 6LdXmjhJItU |
+2064 | 1842 | Felix Mendelssohn Bartholdy | Lieder ohne Worte | Frühlingslied | 0 | hJMB3S3aCJ4 6LdXmjhJItU |
 2065 | 1842 | Frédéric Chopin | Ballade Nr. 4 f-Moll | | 2 | A3Wriv-QEtE GciMZoWSYzA |
 2066 | 1844 | Frédéric Chopin | Berceuse Des-Dur | | 2 | aYD-8N6PmpU GRc4CvB-SWo |
 2067 | 1845 | Felix Mendelssohn Bartholdy | Lieder ohne Worte | Spinnerlied | 1 | CKeOwHBnq20 hxlPF6sKQdw |
 2068 | 1846 | Frédéric Chopin | Barcarolle Fis-Dur | | 2 | h19WVxSpask eVA-bgNe27M |
-2069 | 1847 | Frédéric Chopin | Walzer cis-Moll op. 64 Nr. 2 | | 1 | fiP3c2H3IHQ SUT_0c2QVzo |
-2070 | 1848 | Robert Schumann | Album für die Jugend | Wilder Reiter | 1 | ZAPheuQBqTM US500dP0B_o |
+2069 | 1847 | Frédéric Chopin | Walzer cis-Moll op. 64 Nr. 2 | | 0 | fiP3c2H3IHQ SUT_0c2QVzo |
+2070 | 1848 | Robert Schumann | Album für die Jugend | Wilder Reiter | 0 | ZAPheuQBqTM US500dP0B_o |
 2071 | 1849 | Robert Schumann | Waldszenen | Vogel als Prophet | 2 | Jm4FiK3S0CE dJsXllPwz3U |
 2072 | ~1849 | Franz Liszt | Trois études de concert | Un sospiro | 1 | po_a1SmZKLs L42sbnQxEmw |
 2073 | 1850 | Franz Liszt | Consolation Nr. 3 Des-Dur | | 1 | tSqGEmbzAJo i4eE2ufZYb4 |
 2074 | 1852 | Franz Liszt | Études d’exécution transcendante | Feux follets | 2 | Yi5-ZAnaC2Y XRh1Jk_2Msk |
 2075 | 1853 | Johannes Brahms | Klaviersonate Nr. 3 f-Moll | 1. Satz: Allegro maestoso | 2 | Ul1kUMJg7Fw Rnm4gEATvn4 |
-2076 | 1856 | Tekla Bądarzewska | Gebet einer Jungfrau | | 1 | _PqHxWCd4ZY zyRZZw-JpV8 |
+2076 | 1856 | Tekla Bądarzewska | Gebet einer Jungfrau | | 0 | _PqHxWCd4ZY zyRZZw-JpV8 |
 2077 | 1857 | Charles-Valentin Alkan | Douze études op. 39 | Le festin d’Ésope | 2 | 9YoiKee9Fv0 1OZU3EF4lXE |
 2078 | 1859 | Franz Liszt | Rigoletto-Paraphrase | | 2 | KwkgaWCYJyU o_8g7MauG2E |
 2079 | 1861 | Johannes Brahms | Variationen und Fuge über ein Thema von Händel | Aria | 2 | XKOCv8avH5Y lM-yHgNlruc |
 2080 | ~1862 | Franz Liszt | Mephisto-Walzer Nr. 1 | | 2 | A0_BRd2YaC0 6f4lGeUdbC0 |
-2081 | 1865 | Johannes Brahms | Walzer As-Dur op. 39 Nr. 15 | | 1 | QSWDUcuiihQ nisjhLuDp_0 |
+2081 | 1865 | Johannes Brahms | Walzer As-Dur op. 39 Nr. 15 | | 0 | QSWDUcuiihQ nisjhLuDp_0 |
 2082 | 1867 | Edvard Grieg | Lyrische Stücke op. 12 | Arietta | 1 | Kyef1LaK6XM IVELJCAhtdA |
 2083 | 1869 | Mili Balakirew | Islamej | | 2 | 4SJuJzGB3O4 8jmMkl74aoA |
-2084 | 1869 | Johannes Brahms | Ungarischer Tanz Nr. 5 (vierhändig) | | 1 | l9VeCGOmMMg zWXhtZsKVtI |
-2085 | 1874 | Modest Mussorgski | Bilder einer Ausstellung (Klavierfassung) | Das große Tor von Kiew | 1 | LTd67sAH8Ik vB03mVsjTAI |
+2084 | 1869 | Johannes Brahms | Ungarischer Tanz Nr. 5 (vierhändig) | | 0 | l9VeCGOmMMg zWXhtZsKVtI |
+2085 | 1874 | Modest Mussorgski | Bilder einer Ausstellung (Klavierfassung) | Das große Tor von Kiew | 0 | LTd67sAH8Ik vB03mVsjTAI |
 2086 | 1874 | Modest Mussorgski | Bilder einer Ausstellung (Klavierfassung) | Ballett der unausgeschlüpften Küken | 1 | WhKIhJ4KdNU -LCPBOZwZsk |
 2087 | 1876 | Peter Tschaikowski | Die Jahreszeiten | Juni: Barkarole | 1 | 36fl16yY_P8 4tTwS4qaSBE |
 2088 | 1877 | Franz Liszt | Années de pèlerinage III | Les jeux d’eaux à la Villa d’Este | 2 | 48rrrmtMgCU MoI69wHsMJ4 |
@@ -106,18 +106,18 @@ const KLAVIER = String.raw`
 2098 | ~1890 | Enrique Granados | Danzas españolas | Andaluza | 1 | PjHB--zWgXs zGmNvj0BtR8 |
 2099 | 1891 | Edvard Grieg | Lyrische Stücke op. 54 | Zug der Zwerge | 1 | 6BZGhArpzMA 53BYTyUo8EQ |
 2100 | 1892 | Johannes Brahms | Intermezzo Es-Dur op. 117 Nr. 1 | | 2 | rKnNHtfcew0 g5Ao5cbSzq4 |
-2101 | 1892 | Isaac Albéniz | Asturias (Klavierfassung) | | 1 | CQruHcDza9c 4Jr3S5nmFpI |
+2101 | 1892 | Isaac Albéniz | Asturias (Klavierfassung) | | 0 | CQruHcDza9c 4Jr3S5nmFpI |
 2102 | 1893 | Ferruccio Busoni | Chaconne d-Moll nach Bach | | 2 | Fu-9frVpssg ixGv5CQky8s | Bachs Original für Violine stammt von 1720
-2103 | 1894 | Antonín Dvořák | Humoreske Ges-Dur op. 101 Nr. 7 (Klavierfassung) | | 1 | uMVGQvIYnW8 dr5hpNs_Ukw |
+2103 | 1894 | Antonín Dvořák | Humoreske Ges-Dur op. 101 Nr. 7 (Klavierfassung) | | 0 | uMVGQvIYnW8 dr5hpNs_Ukw |
 2104 | 1894 | Alexander Skrjabin | Etüde dis-Moll op. 8 Nr. 12 | | 1 | ofMGYo_V0-w PJ8eS5RIJGc |
-2105 | 1896 | Christian Sinding | Frühlingsrauschen | | 1 | OjgmnJLsvpw r4tRpD1jN5c |
-2106 | 1896 | Edvard Grieg | Lyrische Stücke op. 65 | Hochzeitstag auf Troldhaugen | 1 | c1TQGOYFRe0 jwcO5wfRZZA |
+2105 | 1896 | Christian Sinding | Frühlingsrauschen | | 0 | OjgmnJLsvpw r4tRpD1jN5c |
+2106 | 1896 | Edvard Grieg | Lyrische Stücke op. 65 | Hochzeitstag auf Troldhaugen | 0 | c1TQGOYFRe0 jwcO5wfRZZA |
 2107 | 1896 | Gabriel Fauré | Dolly (vierhändig) | Berceuse | 1 | r1jUmqel1Is C1J8Gpx-r0Y | Die Berceuse selbst schon 1893
 2108 | 1896 | Edward MacDowell | Woodland Sketches | To a Wild Rose | 2 | UZWW733c2FM rNf_T-ekj2I |
 2109 | 1896 | Sergei Rachmaninow | Moment musical e-Moll op. 16 Nr. 4 | | 2 | GJjtl5qux8I Lu1mRcuyCR8 |
-2110 | 1899 | Scott Joplin | Maple Leaf Rag | | 1 | s_nBSSXiG9w EfuYXzrfQD4 |
-2111 | 1901 | Sergei Rachmaninow | Prélude g-Moll op. 23 Nr. 5 | | 1 | dS1OGYTkolA BJLBZ5R4kjc |
-2112 | 1902 | Scott Joplin | The Entertainer | | 1 | EQlPq4z2gBc e01ulR5KMWI | Bekannt aus „Der Clou“
+2110 | 1899 | Scott Joplin | Maple Leaf Rag | | 0 | s_nBSSXiG9w EfuYXzrfQD4 |
+2111 | 1901 | Sergei Rachmaninow | Prélude g-Moll op. 23 Nr. 5 | | 0 | dS1OGYTkolA BJLBZ5R4kjc |
+2112 | 1902 | Scott Joplin | The Entertainer | | 0 | EQlPq4z2gBc e01ulR5KMWI | Bekannt aus „Der Clou“
 2113 | 1903 | Claude Debussy | Estampes | Jardins sous la pluie | 2 | xZ1gvXmBses UWMtChk8bu4 |
 2114 | 1904 | Claude Debussy | L’isle joyeuse | | 2 | M1tKvJ68WRs BlBOwrozz2w |
 2115 | 1905 | Claude Debussy | Images I | Reflets dans l’eau | 1 | 8Fd1F67vjOg VC13CAdrOiM |
@@ -156,7 +156,7 @@ const KLAVIER = String.raw`
 2148 | 1936 | Anton Webern | Variationen op. 27 | 1. Satz: Sehr mäßig | 2 | kkObwpabXak GBpUajJ7uTs |
 2149 | 1937 | Darius Milhaud | Scaramouche (zwei Klaviere) | Brazileira | 1 | 1Rfer5BJArU d9AhyJnp-7I |
 2150 | 1937 | Alberto Ginastera | Danzas argentinas | Danza de la moza donosa | 2 | 2wuBmvZNhGs 7pzutYGm0v8 |
-2151 | 1937 | Sergei Prokofjew | Zehn Stücke aus „Romeo und Julia“ | Montagues und Capulets | 1 | Hl1a9pW95pw 0ChERXO_H5Q |
+2151 | 1937 | Sergei Prokofjew | Zehn Stücke aus „Romeo und Julia“ | Montagues und Capulets | 0 | Hl1a9pW95pw 0ChERXO_H5Q |
 2152 | 1939 | Béla Bartók | Mikrokosmos | Tanz in bulgarischem Rhythmus Nr. 6 | 2 | 4BSNx6xAt20 Ei0-21fcuO4 |
 2153 | 1942 | Sergei Prokofjew | Klaviersonate Nr. 7 B-Dur | 3. Satz: Precipitato | 1 | 8xKnuGdAKzo rjkTOxaqfHI |
 2154 | 1942 | Paul Hindemith | Ludus tonalis | Praeludium | 2 | 8L5s4-qspZg E146opNv600 |

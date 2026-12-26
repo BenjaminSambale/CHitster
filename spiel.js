@@ -25,7 +25,7 @@ const AUSGABEN = {
 const auswahl = (ausgabe, stufe) => AUSGABEN[ausgabe].liste.filter(s => s.stufe <= stufe);
 function fuelleStufen(feld, ausgabe) {
   const wert = feld.value || 1;
-  feld.innerHTML = `<option value="1">nur bekannte (${auswahl(ausgabe, 1).length})</option><option value="2">alle, auch für Kenner (${auswahl(ausgabe, 2).length})</option>`;
+  feld.innerHTML = ['nur Ohrwürmer', 'nur bekannte', 'alle, auch für Kenner'].map((n, i) => `<option value="${i}">${n} (${auswahl(ausgabe, i).length})</option>`).join('');
   feld.value = wert;
 }
 
@@ -334,12 +334,16 @@ $('namen').onclick = e => { const i = e.target.dataset.weg; if (i !== undefined)
 $('teamDazu').onclick = () => { namen.push('Team ' + (namen.length + 1)); zeichneNamen(); $('name' + (namen.length - 1)).select(); };
 $('ausgabe').innerHTML = Object.entries(AUSGABEN).map(([k, a]) => `<option value="${k}">${a.name}</option>`).join('');
 $('ausgabe').value = AUSGABEN[speicher.lies('ausgabe', '')] ? speicher.lies('ausgabe', '') : 'klassik';
+// Schwierigkeit je Spielart, jeweils zuletzt gewählt
+const stufen = speicher.lies('stufen', {});
+$('stufe').onchange = () => { stufen[modus()] = +$('stufe').value; };
 const modus = () => document.querySelector('input[name=modus]:checked').value;
 function zeigeModus() {
   const m = MODI[modus()];
   $('erklaerung').textContent = m.erklaerung; $('zielText').textContent = m.zielText;
   $('ziel').innerHTML = m.ziele.map(z => `<option ${z === m.ziel ? 'selected' : ''}>${z}</option>`).join('');
   zeigeAusgabe();
+  $('stufe').value = stufen[modus()] ?? m.stufe;
 }
 function zeigeAusgabe() {
   const a = AUSGABEN[$('ausgabe').value], jahre = a.liste.map(s => s.jahr);
@@ -351,11 +355,10 @@ $('ausgabe').onchange = zeigeAusgabe;
 for (const r of document.querySelectorAll('input[name=modus]')) { r.checked = r.value === speicher.lies('modus', 'original'); r.onchange = zeigeModus; }
 if (!document.querySelector('input[name=modus]:checked')) document.querySelector('input[name=modus]').checked = true;
 zeigeModus();
-$('stufe').value = speicher.lies('stufe', 1);
 $('einstellungen').onsubmit = e => {
   e.preventDefault();
   namen = namen.map((n, i) => n.trim() || 'Team ' + (i + 1));
-  speicher.schreib('namen', namen); speicher.schreib('stufe', +$('stufe').value); speicher.schreib('ausgabe', $('ausgabe').value); speicher.schreib('modus', modus());
+  speicher.schreib('namen', namen); speicher.schreib('stufen', stufen); speicher.schreib('ausgabe', $('ausgabe').value); speicher.schreib('modus', modus());
   speicher.schreib('youtube', true);   // der Hinweis auf YouTube steht unter dem Startknopf
   $('start').hidden = true; $('spiel').hidden = false; melde('');
   neuesSpiel(namen, +$('ziel').value, +$('stufe').value, $('ausgabe').value, modus());

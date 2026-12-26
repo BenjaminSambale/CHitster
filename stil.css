@@ -77,10 +77,11 @@ legend { font-weight: 600; padding: 0 0 6px; }
 .buehne { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: center; padding: 24px var(--rand); max-width: 1240px; margin: auto; }
 .schacht { position: relative; aspect-ratio: 16 / 9; min-height: 220px; width: 100%; background: var(--tief); border-radius: 10px; overflow: hidden; }
 .schacht iframe, #yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.deckel { position: absolute; inset: 0; background: #6b2a4d; display: grid; place-items: center; transition: opacity .5s, visibility .5s; }
+.deckel { position: absolute; inset: 0; background: #6b2a4d; display: grid; place-items: center; }
 .deckel .platte { height: 92%; margin-right: 12%; }
 .deckel .platte span { font-size: clamp(30px, 5vw, 56px); }
-.offen .deckel { opacity: 0; visibility: hidden; }
+/* Nur das Aufdecken blendet weich. Beim Zudecken schiene sonst kurz der Titel des nächsten Stücks durch. */
+.offen .deckel { opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; }
 .arm { position: absolute; right: 5%; top: 5%; height: 82%; transform-origin: 70% 13%; transform: rotate(-14deg); transition: transform .8s; }
 .arm.liegt { transform: rotate(33deg); }
 /* Notfall: Tippen geht durch die Platte hindurch direkt an den YouTube-Player */
@@ -96,6 +97,8 @@ legend { font-weight: 600; padding: 0 0 6px; }
 .tasten, #aktionen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
 .umbruch { width: 100%; height: 0; }
 button.riesig { font: 800 34px/1 var(--titel); padding: 22px 56px; }
+.bilanz { margin: 8px 0 0; padding: 0; list-style: none; }
+.bilanz li { margin: 6px 0; }
 button.aktiv { background: var(--hell); color: var(--tinte); }
 .pult { display: flex; flex-direction: column; }
 [data-modus=stopp] #technik { order: 1; }

@@ -39,14 +39,14 @@ const OPERN = String.raw`
 1031 | 1782 | Wolfgang Amadeus Mozart | Die Entführung aus dem Serail | Ouvertüre | 1 | -Nqn5Dfw6hU ej0n7EY0yME |
 1032 | 1782 | Wolfgang Amadeus Mozart | Die Entführung aus dem Serail | O, wie will ich triumphieren | 1 | poPJtUulA70 Th9YWFdIKBY |
 1033 | 1784 | André-Ernest-Modeste Grétry | Richard Cœur-de-lion | Je crains de lui parler la nuit | 2 | wk8O1Sd0zdA ztgeMwDixJE | Zitiert in Tschaikowskis „Pique Dame“
-1034 | 1786 | Wolfgang Amadeus Mozart | Le nozze di Figaro | Voi che sapete | 1 | JksFWKnou7g dyiDgoHC5Zc |
-1035 | 1786 | Wolfgang Amadeus Mozart | Le nozze di Figaro | Non più andrai | 1 | 9hSLTHrI7No 9M2pKUKmWiQ |
-1036 | 1787 | Wolfgang Amadeus Mozart | Don Giovanni | Fin ch’han dal vino (Champagnerarie) | 1 | VokUb5vNyNM 6rvQ6iC4NKA |
+1034 | 1786 | Wolfgang Amadeus Mozart | Le nozze di Figaro | Voi che sapete | 0 | JksFWKnou7g dyiDgoHC5Zc |
+1035 | 1786 | Wolfgang Amadeus Mozart | Le nozze di Figaro | Non più andrai | 0 | 9hSLTHrI7No 9M2pKUKmWiQ |
+1036 | 1787 | Wolfgang Amadeus Mozart | Don Giovanni | Fin ch’han dal vino (Champagnerarie) | 0 | VokUb5vNyNM 6rvQ6iC4NKA |
 1037 | 1787 | Wolfgang Amadeus Mozart | Don Giovanni | Madamina, il catalogo è questo | 1 | ZNe1_SUBdkY jRJFKpUSpYw |
 1038 | 1788 | Giovanni Paisiello | La molinara | Nel cor più non mi sento | 2 | F1GQn7yaysc NJ0jUcwLuKY |
 1039 | 1790 | Wolfgang Amadeus Mozart | Così fan tutte | Come scoglio | 2 | 6vmMECzy9d8 aZl7RzAFYS8 |
-1040 | 1791 | Wolfgang Amadeus Mozart | Die Zauberflöte | Der Vogelfänger bin ich ja | 1 | P0Onnk0mj2E Uc45Qu_Hryw |
-1041 | 1791 | Wolfgang Amadeus Mozart | Die Zauberflöte | In diesen heil’gen Hallen | 1 | T49M5IeFoNY hpMIg4q6rgI |
+1040 | 1791 | Wolfgang Amadeus Mozart | Die Zauberflöte | Der Vogelfänger bin ich ja | 0 | P0Onnk0mj2E Uc45Qu_Hryw |
+1041 | 1791 | Wolfgang Amadeus Mozart | Die Zauberflöte | In diesen heil’gen Hallen | 0 | T49M5IeFoNY hpMIg4q6rgI |
 1042 | 1791 | Wolfgang Amadeus Mozart | La clemenza di Tito | Parto, parto | 2 | wQFjdlj0k4c nuVeaKKcZdo |
 1043 | 1792 | Domenico Cimarosa | Il matrimonio segreto | Ouvertüre | 2 | hz7grvpCHpo 7JhdJYUkTOM |
 1044 | 1797 | Luigi Cherubini | Médée | Ouvertüre | 2 | c4rJatsBlRY zZPrg0QuDTc |
@@ -54,9 +54,9 @@ const OPERN = String.raw`
 1046 | 1813 | Gioachino Rossini | Tancredi | Di tanti palpiti | 2 | xP4zv0XBLdg 3FfhrHcDDPs |
 1047 | 1813 | Gioachino Rossini | L’italiana in Algeri | Ouvertüre | 1 | PCDOAScOHYI 03Ey9aWQwME |
 1048 | 1814 | Ludwig van Beethoven | Fidelio | Ouvertüre | 1 | b5yOsSc4PR0 h-cnu-3vWCY | Endfassung, erste Fassung 1805
-1049 | 1816 | Gioachino Rossini | Il barbiere di Siviglia | Una voce poco fa | 1 | r7VrTrJHLgs c2A0Bp8VxyI |
+1049 | 1816 | Gioachino Rossini | Il barbiere di Siviglia | Una voce poco fa | 0 | r7VrTrJHLgs c2A0Bp8VxyI |
 1050 | 1817 | Gioachino Rossini | La Cenerentola | Nacqui all’affanno … Non più mesta | 1 | tUa5lymsQm4 55z0aU_9iig |
-1051 | 1821 | Carl Maria von Weber | Der Freischütz | Ouvertüre | 1 | w2zBdwF7mgk nqjNp9t2B9E |
+1051 | 1821 | Carl Maria von Weber | Der Freischütz | Ouvertüre | 0 | w2zBdwF7mgk nqjNp9t2B9E |
 1052 | 1823 | Gioachino Rossini | Semiramide | Ouvertüre | 2 | EG6Dp5FptnU lVDJTK1w9gY |
 1053 | 1825 | François-Adrien Boieldieu | La dame blanche | Ouvertüre | 2 | bCwoMoTfAoM uCTviyU6muA |
 1054 | 1826 | Carl Maria von Weber | Oberon | Ouvertüre | 2 | Yf0FImn2Lz4 ojlWDmeXUOg |
@@ -67,75 +67,75 @@ const OPERN = String.raw`
 1059 | 1835 | Fromental Halévy | La Juive | Rachel, quand du Seigneur | 2 | ykmpjs8JIxw uSsLr91MvSw |
 1060 | 1836 | Giacomo Meyerbeer | Les Huguenots | Nobles seigneurs, salut | 2 | gCkLeb6vj08 HMxNweTZ34M |
 1061 | 1836 | Michail Glinka | Ein Leben für den Zaren | Slawsja | 2 | GYUxZb1QXhk 206Xdey1pkc |
-1062 | 1837 | Albert Lortzing | Zar und Zimmermann | Holzschuhtanz | 1 | y8vfX2304Ak 3iZbuz5yRx8 |
+1062 | 1837 | Albert Lortzing | Zar und Zimmermann | Holzschuhtanz | 0 | y8vfX2304Ak 3iZbuz5yRx8 |
 1063 | 1838 | Hector Berlioz | Benvenuto Cellini | Ouvertüre | 2 | JqugyPRpy44 Vl2FK0k5jS0 |
 1064 | 1840 | Gaetano Donizetti | La fille du régiment | Ah! mes amis | 1 | lPjTsfcgeHM 8TRNOLdpdtc | Neun hohe C
 1065 | 1842 | Richard Wagner | Rienzi | Ouvertüre | 2 | pfSDxhB7MaI kJSLxJ2wA_Y |
 1066 | 1842 | Albert Lortzing | Der Wildschütz | Fünftausend Taler | 2 | lByMNQvlVBo 3UG3SOsgzOw |
 1067 | 1843 | Gaetano Donizetti | Don Pasquale | Com’è gentil | 2 | cSpgW-8iUSc _Ts7c1LcmhA |
-1068 | 1843 | Richard Wagner | Der fliegende Holländer | Steuermann, lass die Wacht | 1 | UUVWMEc-4-I h4_TWpCUjs4 |
+1068 | 1843 | Richard Wagner | Der fliegende Holländer | Steuermann, lass die Wacht | 0 | UUVWMEc-4-I h4_TWpCUjs4 |
 1069 | 1844 | Giuseppe Verdi | Ernani | Ernani, involami | 2 | kKvbNvleWrU eqotGqKmmHY |
-1070 | 1845 | Richard Wagner | Tannhäuser | O du mein holder Abendstern | 1 | YSxmCXqr0jQ ZBoMsgtQwhQ |
+1070 | 1845 | Richard Wagner | Tannhäuser | O du mein holder Abendstern | 0 | YSxmCXqr0jQ ZBoMsgtQwhQ |
 1071 | 1847 | Friedrich von Flotow | Martha | Ach, so fromm | 1 | Gx7xAsGswpk dGXRTOE0ci4 |
-1072 | 1849 | Otto Nicolai | Die lustigen Weiber von Windsor | Ouvertüre | 1 | LJOSgx5C9I0 V0xcmQfqDsU |
+1072 | 1849 | Otto Nicolai | Die lustigen Weiber von Windsor | Ouvertüre | 0 | LJOSgx5C9I0 V0xcmQfqDsU |
 1073 | 1849 | Giacomo Meyerbeer | Le prophète | Krönungsmarsch | 1 | l_s8Yo0Q9II wihYKsMgK2M |
 1074 | 1849 | Giuseppe Verdi | Luisa Miller | Quando le sere al placido | 2 | QHkWv1fy4-w IGoaygJZd-s |
 1075 | 1850 | Richard Wagner | Lohengrin | In fernem Land | 1 | iK5mB72IRwI bq-FF0qdPx8 |
 1076 | 1851 | Giuseppe Verdi | Rigoletto | Caro nome | 1 | Fb5f6MYhvtM vQNW-KuB8_Y |
-1077 | 1851 | Giuseppe Verdi | Rigoletto | Bella figlia dell’amore | 1 | TxQEKip8bls 1jiZPNikXxU |
-1078 | 1853 | Giuseppe Verdi | Il trovatore | Di quella pira | 1 | SS7QERnB39g O8bJyPF3i30 |
-1079 | 1853 | Giuseppe Verdi | La traviata | Sempre libera | 1 | kg0MUuqrYik APb-I9CowlU |
+1077 | 1851 | Giuseppe Verdi | Rigoletto | Bella figlia dell’amore | 0 | TxQEKip8bls 1jiZPNikXxU |
+1078 | 1853 | Giuseppe Verdi | Il trovatore | Di quella pira | 0 | SS7QERnB39g O8bJyPF3i30 |
+1079 | 1853 | Giuseppe Verdi | La traviata | Sempre libera | 0 | kg0MUuqrYik APb-I9CowlU |
 1080 | 1859 | Giuseppe Verdi | Un ballo in maschera | Eri tu | 2 | 68cdB5L1QwI KkmwxqjL3ck |
-1081 | 1859 | Charles Gounod | Faust | Ah! je ris (Juwelenarie) | 1 | ZrSgEZ4Ox0w pVlkaAj2D2Y |
+1081 | 1859 | Charles Gounod | Faust | Ah! je ris (Juwelenarie) | 0 | ZrSgEZ4Ox0w pVlkaAj2D2Y |
 1082 | 1861 | Ferenc Erkel | Bánk bán | Hazám, hazám | 2 | 3WcwyAj6RiI _7dm4bpDwLI |
 1083 | 1863 | Hector Berlioz | Les Troyens | Nuit d’ivresse et d’extase infinie | 2 | AV91oa1IPnI cfyG63fQNmg | 1863 nur der zweite Teil aufgeführt
-1084 | 1865 | Richard Wagner | Tristan und Isolde | Mild und leise (Liebestod) | 1 | m3pMihomyag TCekswVW13M |
+1084 | 1865 | Richard Wagner | Tristan und Isolde | Mild und leise (Liebestod) | 0 | m3pMihomyag TCekswVW13M |
 1085 | 1865 | Giacomo Meyerbeer | L’Africaine | Ô paradis | 2 | pJq83Tg4PKg PscOgqZbEbw |
 1086 | 1866 | Ambroise Thomas | Mignon | Connais-tu le pays | 2 | YH-dcFzYI1E UVGylwi7NNc |
 1087 | 1867 | Charles Gounod | Roméo et Juliette | Je veux vivre | 1 | nIkYXVUOe_0 0C2J9Hdh0RQ |
 1088 | 1867 | Giuseppe Verdi | Don Carlos | Ella giammai m’amò | 1 | bDzLeaVw9k8 of4jF1F1tsw | Uraufführung in Paris auf Französisch
 1089 | 1868 | Arrigo Boito | Mefistofele | Prolog: Ave, Signor | 2 | xik_76WQiq4 99NlBUSMP-Q |
 1090 | 1869 | Richard Wagner | Das Rheingold | Vorspiel | 1 | tAr18_90sHs BRJdpHEjxOs |
-1091 | 1869 | Giuseppe Verdi | La forza del destino | Ouvertüre | 1 | QvjqrI24SsE nCNUz_ypIAQ | Ouvertüre erst für die Mailänder Fassung 1869, Oper von 1862
+1091 | 1869 | Giuseppe Verdi | La forza del destino | Ouvertüre | 0 | QvjqrI24SsE nCNUz_ypIAQ | Ouvertüre erst für die Mailänder Fassung 1869, Oper von 1862
 1092 | 1870 | Richard Wagner | Die Walküre | Winterstürme wichen dem Wonnemond | 1 | YGgfoJRMy9M aqcdcPLD_Bw |
 1093 | 1870 | Antônio Carlos Gomes | Il Guarany | Ouvertüre | 2 | AgfqY3T0q78 H3abGir6pvE |
-1094 | 1871 | Giuseppe Verdi | Aida | Celeste Aida | 1 | 6_-XKotekbA jt2CiHHM6VA |
+1094 | 1871 | Giuseppe Verdi | Aida | Celeste Aida | 0 | 6_-XKotekbA jt2CiHHM6VA |
 1095 | 1874 | Modest Mussorgski | Boris Godunow | Krönungsszene | 1 | FYNzyaxZrzE L2aZ_N8mRLg |
-1096 | 1875 | Georges Bizet | Carmen | Votre toast (Toréador) | 1 | GoT7ts-2Ick djFBl-m6g6c |
-1097 | 1875 | Georges Bizet | Carmen | Vorspiel | 1 | b4C_c7hf0ac QXW-8fS0Ubk |
-1098 | 1876 | Amilcare Ponchielli | La Gioconda | Tanz der Stunden | 1 | 2oul7U3nNtE k8Jre-QdThI |
+1096 | 1875 | Georges Bizet | Carmen | Votre toast (Toréador) | 0 | GoT7ts-2Ick djFBl-m6g6c |
+1097 | 1875 | Georges Bizet | Carmen | Vorspiel | 0 | b4C_c7hf0ac QXW-8fS0Ubk |
+1098 | 1876 | Amilcare Ponchielli | La Gioconda | Tanz der Stunden | 0 | 2oul7U3nNtE k8Jre-QdThI |
 1099 | 1876 | Richard Wagner | Siegfried | Nothung! Nothung! | 2 | -9VgIDNSws4 HSrdy9OMkHI |
 1100 | 1879 | Peter Tschaikowski | Eugen Onegin | Kuda, kuda (Lenskis Arie) | 1 | a6yblQ0-JR8 8TkJgrC4TeA SxZEctqrDIU |
 1101 | 1879 | Peter Tschaikowski | Eugen Onegin | Briefszene der Tatjana | 1 | fG3pKbKgRmY ZKVAxOOadKQ |
-1102 | 1881 | Jacques Offenbach | Les contes d’Hoffmann | Les oiseaux dans la charmille | 1 | P3C3B0mXJnI SJp4Z2Rt59M |
-1103 | 1881 | Jacques Offenbach | Les contes d’Hoffmann | Barcarolle: Belle nuit, ô nuit d’amour | 1 | US8DUf_jxFw cME0HBqN9bE | Melodie schon in den „Rheinnixen“ von 1864
+1102 | 1881 | Jacques Offenbach | Les contes d’Hoffmann | Les oiseaux dans la charmille | 0 | P3C3B0mXJnI SJp4Z2Rt59M |
+1103 | 1881 | Jacques Offenbach | Les contes d’Hoffmann | Barcarolle: Belle nuit, ô nuit d’amour | 0 | US8DUf_jxFw cME0HBqN9bE | Melodie schon in den „Rheinnixen“ von 1864
 1104 | 1881 | Bedřich Smetana | Libuše | Vorspiel (Fanfare) | 2 | R4AnBR_ZEKA LmQ_gDvoeVk |
 1105 | 1882 | Nikolai Rimski-Korsakow | Schneeflöckchen | Tanz der Gaukler | 2 | A2cdhECd4gM ykZK8Fmg-WY |
 1106 | 1884 | Jules Massenet | Manon | Adieu, notre petite table | 2 | 1yUkJBdO8wY Rv2JqS4Rl78 |
 1107 | 1886 | Modest Mussorgski | Chowanschtschina | Vorspiel: Morgendämmerung an der Moskwa | 2 | cgj239OQBEQ QiKZyFRZ6ig |
 1108 | 1887 | Giuseppe Verdi | Otello | Credo in un Dio crudel | 1 | Jf8iDKLnPuA e3Pf_unejUk |
-1109 | 1890 | Alexander Borodin | Fürst Igor | Polowetzer Tänze | 1 | 9gn-kJ_IOJU 5yIiHzMN1kQ |
+1109 | 1890 | Alexander Borodin | Fürst Igor | Polowetzer Tänze | 0 | 9gn-kJ_IOJU 5yIiHzMN1kQ |
 1110 | 1890 | Peter Tschaikowski | Pique Dame | Ich liebe Sie (Arie des Jeletzki) | 2 | igTWFV7sZ2s UspNTtQk2eY |
 1111 | 1891 | Pietro Mascagni | L’amico Fritz | Kirschenduett | 2 | ci1T2odJ3WU vBYCCmw6tXA |
-1112 | 1892 | Alfredo Catalani | La Wally | Ebben? Ne andrò lontana | 1 | csU_A9f6o6U TyFAuU-AfrI |
+1112 | 1892 | Alfredo Catalani | La Wally | Ebben? Ne andrò lontana | 0 | csU_A9f6o6U TyFAuU-AfrI |
 1113 | 1892 | Jules Massenet | Werther | Pourquoi me réveiller | 1 | dLgok04UyhY KAGUda25dvc |
 1114 | 1892 | Ruggero Leoncavallo | Pagliacci | Prolog: Si può? | 1 | r2tDQdu3pRs CFHYZUtUsJw |
 1115 | 1893 | Giacomo Puccini | Manon Lescaut | Donna non vidi mai | 2 | YKRVillDIv0 hdGUZRwSUpA |
 1116 | 1893 | Giuseppe Verdi | Falstaff | Tutto nel mondo è burla | 2 | _AZivcUQz2Y 3WwT-3hUPKA |
-1117 | 1893 | Engelbert Humperdinck | Hänsel und Gretel | Brüderchen, komm tanz mit mir | 1 | u2XdfPpCz9s VKyKuwVgViQ |
+1117 | 1893 | Engelbert Humperdinck | Hänsel und Gretel | Brüderchen, komm tanz mit mir | 0 | u2XdfPpCz9s VKyKuwVgViQ |
 1118 | 1896 | Umberto Giordano | Andrea Chénier | La mamma morta | 1 | v6I56N7z-ts xkXAp14I-Sk | Bekannt aus dem Film „Philadelphia“
-1119 | 1896 | Giacomo Puccini | La bohème | Quando me’n vo | 1 | c4GYEbcUbMY ENRTZ6xeKtY |
+1119 | 1896 | Giacomo Puccini | La bohème | Quando me’n vo | 0 | c4GYEbcUbMY ENRTZ6xeKtY |
 1120 | 1896 | Giacomo Puccini | La bohème | O soave fanciulla | 1 | phY-rNDBHXQ Rxy3FLaEKLU |
 1121 | 1897 | Francesco Cilea | L’arlesiana | È la solita storia | 2 | Ej_V0JyFRBI gux-YGtcYgs |
 1122 | 1898 | Umberto Giordano | Fedora | Amor ti vieta | 2 | ntKbwCYjrQ8 Fc7aXTASlj8 |
 1123 | 1898 | Nikolai Rimski-Korsakow | Sadko | Lied des indischen Gastes | 2 | 1O6S7YgcnMs CxGFViNm1sE | Nach altem Kalender Ende 1897
-1124 | 1900 | Giacomo Puccini | Tosca | Vissi d’arte | 1 | WFSDzzxKY8k w7YzVFhxQIM |
+1124 | 1900 | Giacomo Puccini | Tosca | Vissi d’arte | 0 | WFSDzzxKY8k w7YzVFhxQIM |
 1125 | 1900 | Giacomo Puccini | Tosca | Te Deum (Tre sbirri, una carrozza) | 1 | 1GZpn6jhUyg tYXFdfus4Ts |
 1126 | 1900 | Gustave Charpentier | Louise | Depuis le jour | 2 | IGPKCBdGlZo kwlUmBqHX5M |
 1127 | 1902 | Claude Debussy | Pelléas et Mélisande | Mes longs cheveux descendent | 1 | LAnqPXNCsbE xY4b-B5vnF8 |
 1128 | 1902 | Francesco Cilea | Adriana Lecouvreur | Io son l’umile ancella | 2 | _w4h_nrMRKA YirVMJfijUY |
 1129 | 1903 | Eugen d’Albert | Tiefland | Vorspiel | 2 | AGU1Cyxl4Gc |
-1130 | 1904 | Giacomo Puccini | Madama Butterfly | Summchor | 1 | gWOIrF6o3ao bMHggqh6Q34 |
+1130 | 1904 | Giacomo Puccini | Madama Butterfly | Summchor | 0 | gWOIrF6o3ao bMHggqh6Q34 |
 1131 | 1904 | Leoš Janáček | Jenůfa | Vorspiel | 2 | 6qkqLdW7KHI tYB4tfRPIJo |
 1132 | 1906 | Carl Nielsen | Maskarade | Ouvertüre | 2 | W1OhtyS_9Q8 yliVw1rkMKE |
 1133 | 1906 | Ethel Smyth | The Wreckers | Ouvertüre | 2 | Ic1g9HGnlKc D9MN5wk176E |
@@ -162,11 +162,11 @@ const OPERN = String.raw`
 1154 | 1926 | Giacomo Puccini | Turandot | In questa reggia | 1 | aBpdLwb4HvY cxwYN3tuBA8 |
 1155 | 1926 | Leoš Janáček | Die Sache Makropulos | Vorspiel | 2 | H4RlcoAYRkQ euvVmY5ITD8 |
 1156 | 1927 | Igor Strawinsky | Oedipus Rex | Caedit nos pestis | 2 | PyBVIjxKOJg 1RdNTGp2yYI | Opern-Oratorium
-1157 | 1930 | Kurt Weill | Aufstieg und Fall der Stadt Mahagonny | Alabama-Song | 1 | aeF0ZioTsTg _BiuvcXX0so | Der Song stammt aus dem Songspiel von 1927
+1157 | 1930 | Kurt Weill | Aufstieg und Fall der Stadt Mahagonny | Alabama-Song | 0 | aeF0ZioTsTg _BiuvcXX0so | Der Song stammt aus dem Songspiel von 1927
 1158 | 1930 | Dmitri Schostakowitsch | Die Nase | Zwischenspiel für Schlagzeug (1. Akt) | 2 | 5GNvF-eLpVE EYwY9dxhFVs |
 1159 | 1933 | Richard Strauss | Arabella | Aber der Richtige | 2 | z61G1VMMxPE pvQYjrxAIF0 |
 1160 | 1934 | Dmitri Schostakowitsch | Lady Macbeth von Mzensk | Passacaglia | 1 | LLo9puiYNqc slyjSkZw9s0 |
-1161 | 1935 | George Gershwin | Porgy and Bess | It Ain’t Necessarily So | 1 | 0Z4Igl2qQfo L5NX0u6oxiI |
+1161 | 1935 | George Gershwin | Porgy and Bess | It Ain’t Necessarily So | 0 | 0Z4Igl2qQfo L5NX0u6oxiI |
 1162 | 1935 | George Gershwin | Porgy and Bess | Bess, You Is My Woman Now | 1 | s0Eq4WE7Q1s prRezeoDFSA |
 1163 | 1937 | Alban Berg | Lulu | Lied der Lulu | 2 | buMtsWuM2h8 cKeCCAj6iSE |
 1164 | 1942 | Richard Strauss | Capriccio | Mondscheinmusik | 2 | Jj8MstM5uCY wg-gtDpXbm8 |

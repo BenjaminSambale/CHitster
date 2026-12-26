@@ -4,22 +4,25 @@
 //   stopp      ohne Zeitleiste, wer zuerst ruft, nennt Komponist und Werk
 // Zustand zusätzlich zu dem in spiel.js: S.teams[i].punkte und
 //   zusammen   S.leiste (Karten), S.wahl[i] (Lücke von Team i), S.waehlt (Team, das gerade eingetragen wird)
-//   stopp      S.ruft (Team, das antwortet), S.wertung (Punkte dafür), S.pause (Team, das aussetzt)
+//   stopp      S.ruft (Team, das antwortet), S.treffer (was es richtig hatte), S.pause (Team, das aussetzt),
+//              dazu S.teams[i].komponisten und .werke für die Bilanz am Ende
 
 const knopf = (a, text, haupt, aus, wert) =>
   `<button data-a="${a}" ${wert === undefined ? '' : `data-w="${wert}"`} class="${haupt || ''}" ${aus ? 'disabled' : ''}>${text}</button>`;
+const schalter = (a, text, an) => `<button data-a="${a}" class="${an ? 'aktiv' : ''}" aria-pressed="${!!an}">${text}</button>`;
 const zahl = n => String(n).replace('-', '−');
+const anzahl = (n, eins, viele) => `${zahl(n)} ${Math.abs(n) === 1 ? eins : viele}`;
 const aufzaehlung = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' und ' + a.at(-1);
 const teamname = i => esc(S.teams[i].name);
 
 const MODI = {
   original: {
-    zielText: 'Karten zum Sieg', ziele: [5, 7, 10, 15], ziel: 10,
+    zielText: 'Karten zum Sieg', ziele: [5, 7, 10, 15], ziel: 10, stufe: 1,
     erklaerung: 'Stück hören, in die eigene Zeitleiste einsortieren, auflösen. Wer zuerst genug Karten richtig gelegt hat, gewinnt.',
   },
 
   zusammen: {
-    zielText: 'Punkte zum Sieg', ziele: [5, 7, 10, 15], ziel: 10,
+    zielText: 'Punkte zum Sieg', ziele: [5, 7, 10, 15], ziel: 10, stufe: 1,
     erklaerung: 'Alle hören dasselbe Stück und zeigen gleichzeitig auf eine Lücke in der gemeinsamen Zeitleiste. Jede richtige Lücke bringt einen Punkt.',
     start() { S.leiste = [ziehe()]; },
     zug() { return { wahl: S.teams.map(() => null), waehlt: 0, richtige: [] }; },
@@ -81,21 +84,30 @@ const MODI = {
   },
 
   stopp: {
-    zielText: 'Punkte zum Sieg', ziele: [10, 15, 20, 30], ziel: 15, frage: 'Was ist das?',
-    erklaerung: 'Wer das Stück zuerst erkennt, ruft, und der Spielmaster drückt Stopp. Komponist und Werk zusammen bringen drei Punkte, eines von beiden einen. Ganz falsch kostet einen Punkt.',
+    zielText: 'Punkte zum Sieg', ziele: [10, 15, 20, 30], ziel: 15, stufe: 0, frage: 'Was ist das?',
+    erklaerung: 'Wer das Stück zuerst erkennt, ruft, und der Spielmaster drückt Stopp. Der Komponist bringt einen Punkt, das Werk zwei. Ist beides falsch, kostet es einen Punkt.',
     start() { S.pause = null; },
-    zug() { return { ruft: null, wertung: null }; },
+    zug() { return { ruft: null, treffer: {} }; },
+    wert() { return (S.treffer?.komponist ? 1 : 0) + (S.treffer?.werk ? 2 : 0) || -1; },
     sieger() { return S.teams.findIndex(t => t.punkte >= S.ziel); },
     // Ab drei Teams setzt nach einem Treffer aus, wer die Punkte geholt hat.
-    vorWeiter() { S.pause = S.teams.length > 2 && S.wertung > 0 ? S.ruft : null; },
+    vorWeiter() {
+      S.pause = null;
+      if (S.ruft === null) return;
+      const t = S.teams[S.ruft], w = this.wert();
+      t.punkte += w;
+      t.komponisten = (t.komponisten || 0) + (S.treffer.komponist ? 1 : 0); t.werke = (t.werke || 0) + (S.treffer.werk ? 1 : 0);
+      if (S.teams.length > 2 && w > 0) S.pause = S.ruft;
+    },
+    bilanz: t => `, ${anzahl(t.werke || 0, 'Werk', 'Werke')} und ${anzahl(t.komponisten || 0, 'Komponist', 'Komponisten')} erkannt`,
     aktion: {
       stopp() { musik.pause(); S.ruft = S.teams.length === 1 ? 0 : null; S.phase = S.ruft === null ? 'gestoppt' : 'antwort'; sichere(); zeichne(); },
       fort() { S.phase = 'hoeren'; S.ruft = null; sichere(); musik.fort(); zeichne(); },
       team(i) { S.ruft = i; S.phase = 'antwort'; sichere(); zeichne(); },
       zurueck() { S.ruft = null; S.phase = 'gestoppt'; sichere(); zeichne(); },
       aufloesen() { S.phase = 'aufgeloest'; sichere(); musik.zeige(true); musik.fort(); zeichne(); },
-      werte(w) { S.wertung = w; S.teams[S.ruft].punkte += w; sichere(); zeichne(); },
-      umwerten() { S.teams[S.ruft].punkte -= S.wertung; S.wertung = null; sichere(); zeichne(); },
+      komponist() { S.treffer.komponist = !S.treffer.komponist; sichere(); zeichne(); },
+      werk() { S.treffer.werk = !S.treffer.werk; sichere(); zeichne(); },
     },
     zeichne() {
       const n = S.teams.length;
@@ -115,16 +127,15 @@ const MODI = {
         ansage: `<h1>${teamname(S.ruft)}, was ist es?</h1><p>Komponist und Werk laut sagen, dann auflösen.</p>`,
         aktionen: knopf('aufloesen', 'Auflösen', 'haupt') + (n > 1 ? knopf('zurueck', 'Anderes Team') : knopf('fort', 'Doch weiterhören')),
       };
-      const l = loesung(STUECK.get(S.nr)), sieg = this.sieger();
+      const l = loesung(STUECK.get(S.nr));
       if (S.ruft === null) return { dran: null, ansage: '<p class="urteil">Niemand hat es erkannt</p>' + l, aktionen: knopf('weiter', 'Nächstes Stück', 'haupt') };
-      if (S.wertung === null) return {
-        dran: S.ruft, ansage: `<p class="urteil">Was hatte ${teamname(S.ruft)} richtig?</p>` + l,
-        aktionen: knopf('werte', 'Beides (+3)', 'haupt', false, 3) + knopf('werte', 'Nur Komponist (+1)', '', false, 1)
-          + knopf('werte', 'Nur Werk (+1)', '', false, 1) + knopf('werte', 'Nichts (−1)', '', false, -1),
+      const w = this.wert(), sieg = S.teams[S.ruft].punkte + w >= S.ziel;
+      return {
+        dran: S.ruft,
+        ansage: `<p class="urteil">Was hatte ${teamname(S.ruft)} richtig?</p>` + l,
+        aktionen: schalter('komponist', 'Komponist (+1)', S.treffer.komponist) + schalter('werk', 'Werk (+2)', S.treffer.werk)
+          + '<span class="umbruch"></span>' + knopf('weiter', `${anzahl(w, 'Punkt', 'Punkte')} für ${teamname(S.ruft)}, ${sieg ? 'zum Ergebnis' : 'weiter'}`, 'haupt'),
       };
-      const text = S.wertung === 3 ? 'drei Punkte' : S.wertung === 1 ? 'einen Punkt' : 'einen Minuspunkt';
-      return { dran: S.ruft, ansage: `<p class="urteil">${teamname(S.ruft)} bekommt ${text}${sieg >= 0 ? ' und gewinnt!' : ''}</p>` + l,
-               aktionen: knopf('weiter', sieg >= 0 ? 'Zum Ergebnis' : 'Nächstes Stück', 'haupt') + knopf('umwerten', 'Wertung ändern') };
     },
   },
 };
@@ -132,9 +143,11 @@ const MODI = {
 // ---------- Gemeinsames der beiden neuen Spielarten ----------
 const MODUS_AKTION = {
   weiter() {
-    const m = MODI[S.modus], sieg = m.sieger();
+    const m = MODI[S.modus];
+    m.vorWeiter?.();
+    const sieg = m.sieger();
     if (sieg >= 0) { S.phase = 'ende'; S.dran = sieg; sichere(); musik.stopp(); musik.zeige(false); zeichne(); return; }
-    m.vorWeiter?.(); S.runde++; neuerZug(true);
+    S.runde++; neuerZug(true);
   },
   anderes() { neuerZug(true); },
   ersatz() { neuerZug(true); },
@@ -143,7 +156,8 @@ function zeichneModus() {
   const m = MODI[S.modus], ende = S.phase === 'ende', n = S.teams.length;
   const b = !ende ? m.zeichne() : {
     dran: S.dran, still: true,
-    ansage: `<h1>${n > 1 ? teamname(S.dran) + ' gewinnt!' : 'Geschafft!'}</h1><p>${S.teams[S.dran].punkte} Punkte nach ${S.runde} ${S.runde === 1 ? 'Stück' : 'Stücken'}.</p>`,
+    ansage: `<h1>${n > 1 ? teamname(S.dran) + ' gewinnt!' : 'Geschafft!'}</h1><p>Nach ${anzahl(S.runde, 'Stück', 'Stücken')}:</p><ul class="bilanz">${[...S.teams].sort((a, b) => b.punkte - a.punkte)
+      .map(t => `<li><b>${esc(t.name)}:</b> ${anzahl(t.punkte, 'Punkt', 'Punkte')}${m.bilanz?.(t) || ''}</li>`).join('')}</ul>`,
     aktionen: knopf('nochmal', 'Neues Spiel', 'haupt'),
   };
   $('teams').innerHTML = S.teams.map((t, i) => `<div class="team ${i === b.dran ? 'dran' : ''}"><b>${esc(t.name)}</b>

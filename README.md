@@ -4,7 +4,7 @@ Ein Musikquiz mit klassischer Musik von 1600 bis 1951. Ihr hört ein Stück und 
 
 **Spielen:** https://sambale.be/CHitster/
 
-- Drei Ausgaben: „Klassik“ (348 Stücke), „Nur Opern“ (230) und „Nur Klavier“ (206), jeweils auch nur mit den bekannten Stücken
+- Drei Ausgaben: „Klassik“ (348 Stücke), „Nur Opern“ (230) und „Nur Klavier“ (206), jeweils in drei Stufen: nur Ohrwürmer, nur bekannte oder alle Stücke
 - Drei Spielarten:
   - **Original:** jedes Team hat eine eigene Zeitleiste, mit Chips und Einspruch
   - **Alle zusammen:** eine gemeinsame Zeitleiste, alle Teams legen dasselbe Stück
