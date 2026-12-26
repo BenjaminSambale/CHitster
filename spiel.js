@@ -336,7 +336,7 @@ $('ausgabe').innerHTML = Object.entries(AUSGABEN).map(([k, a]) => `<option value
 $('ausgabe').value = AUSGABEN[speicher.lies('ausgabe', '')] ? speicher.lies('ausgabe', '') : 'klassik';
 // Schwierigkeit je Spielart, jeweils zuletzt gewählt
 const stufen = speicher.lies('stufen', {});
-$('stufe').onchange = () => { stufen[modus()] = +$('stufe').value; };
+$('stufe').onchange = () => { stufen[modus()] = +$('stufe').value; zeigeSpanne(); };
 const modus = () => document.querySelector('input[name=modus]:checked').value;
 function zeigeModus() {
   const m = MODI[modus()];
@@ -344,12 +344,18 @@ function zeigeModus() {
   $('ziel').innerHTML = m.ziele.map(z => `<option ${z === m.ziel ? 'selected' : ''}>${z}</option>`).join('');
   zeigeAusgabe();
   $('stufe').value = stufen[modus()] ?? m.stufe;
+  zeigeSpanne();
 }
 function zeigeAusgabe() {
-  const a = AUSGABEN[$('ausgabe').value], jahre = a.liste.map(s => s.jahr);
+  const a = AUSGABEN[$('ausgabe').value];
   $('frage').textContent = MODI[modus()].frage || a.frage;
-  $('spanne').innerHTML = `${Math.min(...jahre)}<br>bis<br>${Math.max(...jahre)}`;
   fuelleStufen($('stufe'), $('ausgabe').value);
+  zeigeSpanne();
+}
+// Jahre auf der Schallplatte: vom frühesten bis zum spätesten der gewählten Stücke
+function zeigeSpanne() {
+  const jahre = auswahl($('ausgabe').value, +$('stufe').value).map(s => s.jahr);
+  $('spanne').innerHTML = `${Math.min(...jahre)}<br>bis<br>${Math.max(...jahre)}`;
 }
 $('ausgabe').onchange = zeigeAusgabe;
 for (const r of document.querySelectorAll('input[name=modus]')) { r.checked = r.value === speicher.lies('modus', 'original'); r.onchange = zeigeModus; }
