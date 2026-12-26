@@ -67,7 +67,7 @@ const musik = {
         host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%',
         playerVars: { playsinline: 1, rel: 0, disablekb: 1, iv_load_policy: 3, origin: location.origin },
         events: {
-          onReady: () => { this.bereit = true; if (this.stueck) this.stelleBereit(); },
+          onReady: () => { this.bereit = true; this.beschrifte(); if (this.stueck) this.stelleBereit(); },
           onStateChange: e => this.zustand(e.data),
           onError: () => this.naechsteAufnahme(),
         },
@@ -75,13 +75,13 @@ const musik = {
     };
     const s = document.createElement('script');
     s.src = 'https://www.youtube.com/iframe_api';
-    s.onerror = () => { this.laedt = false; melde('YouTube ist nicht erreichbar. Besteht eine Internetverbindung?'); };
+    s.onerror = () => { this.laedt = false; this.gewuenscht = false; this.beschrifte(); melde('YouTube ist nicht erreichbar. Besteht eine Internetverbindung?'); };
     document.head.append(s);
   },
 
   setze(stueck, sofort) {
     this.stueck = stueck; this.versuch = 0; this.nachgeladen = 0; this.gewuenscht = sofort;
-    this.zeige(false); this.lade();
+    this.zeige(false); this.lade(); this.beschrifte();
     if (this.bereit) this.stelleBereit();
   },
   stelleBereit() {
@@ -118,11 +118,14 @@ const musik = {
     this.spielt = z === 1;
     $('platte').classList.toggle('dreht', this.spielt);
     $('arm').classList.toggle('liegt', z === 1 || z === 3);
-    $('abspielen').textContent = this.spielt ? 'Pause' : 'Abspielen';
+    this.beschrifte();
     if (this.spielt) { clearTimeout(this.uhr); if ($('schacht').classList.contains('durchlass')) { $('schacht').classList.remove('durchlass'); melde(''); } }
   },
+  beschrifte() {
+    $('abspielen').textContent = this.spielt ? 'Pause' : this.gewuenscht && !this.bereit && this.laedt ? 'YouTube wird geladen …' : 'Abspielen';
+  },
   umschalten() {
-    if (!this.bereit) { this.gewuenscht = true; this.lade(); return; }
+    if (!this.bereit) { this.gewuenscht = true; this.lade(); this.beschrifte(); return; }
     if (this.spielt) { this.gewuenscht = false; this.player.pauseVideo(); } else {
       this.gewuenscht = true;
       if (this.falscheAufnahme() && this.versuch < this.stueck.videos.length) this.stelleBereit(); else { this.player.playVideo(); this.warte(); }
@@ -326,6 +329,7 @@ $('einstellungen').onsubmit = e => {
   e.preventDefault();
   namen = namen.map((n, i) => n.trim() || 'Team ' + (i + 1));
   speicher.schreib('namen', namen); speicher.schreib('stufe', +$('stufe').value); speicher.schreib('ausgabe', $('ausgabe').value);
+  speicher.schreib('youtube', true);   // der Hinweis auf YouTube steht unter dem Startknopf
   $('start').hidden = true; $('spiel').hidden = false; melde('');
   neuesSpiel(namen, +$('ziel').value, +$('stufe').value, $('ausgabe').value);
 };
@@ -391,7 +395,11 @@ function route() {
     if (S.phase !== 'ende') musik.setze(STUECK.get(S.nr), false);
     if (S.phase === 'aufgeloest') musik.zeige(true);
     zeichne();
-  } else { $('start').hidden = false; zeichneNamen(); musik.lade(); }
+  } else {
+    // Beim ersten Besuch lädt YouTube erst mit "Spiel starten", danach schon beim Öffnen.
+    $('start').hidden = false; zeichneNamen();
+    if (speicher.lies('youtube', false)) musik.lade();
+  }
 }
 addEventListener('hashchange', route);
 route();
