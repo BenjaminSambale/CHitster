@@ -10,12 +10,17 @@ const liesListe = text => text.split('\n').map(z => z.trim()).filter(z => z && !
     videos: ids.split(/\s+/).filter(Boolean).map(v => ({ id: v.split('@')[0], ab: +(v.split('@')[1] || 0) })),
   };
 });
-const KLASSIK = liesListe(STUECKE), NEUE_OPERN = liesListe(OPERN), OPERN_NR = new Set(OPERN_AUS_STUECKE.split(' ').map(Number));
-const STUECK = new Map([...KLASSIK, ...NEUE_OPERN].map(s => [s.nr, s]));
+const KLASSIK = liesListe(STUECKE), NEUE_OPERN = liesListe(OPERN), NEUES_KLAVIER = liesListe(KLAVIER);
+const STUECK = new Map([...KLASSIK, ...NEUE_OPERN, ...NEUES_KLAVIER].map(s => [s.nr, s]));
+// Teilausgabe: ausgewählte Nummern aus stuecke.js und die eigenen Stücke, nach Jahr sortiert
+const teilausgabe = (nummern, eigene) =>
+  [...nummern.split(' ').map(n => STUECK.get(+n)), ...eigene].sort((a, b) => a.jahr - b.jahr || a.nr - b.nr);
 const AUSGABEN = {
   klassik: { name: 'Klassik', marke: 'CHitster', frage: 'Wann wurde das komponiert?', liste: KLASSIK },
   opern: { name: 'Nur Opern', marke: 'CHitster Oper', frage: 'Wann kam das auf die Bühne?',
-           liste: [...KLASSIK.filter(s => OPERN_NR.has(s.nr)), ...NEUE_OPERN].sort((a, b) => a.jahr - b.jahr || a.nr - b.nr) },
+           liste: teilausgabe(OPERN_AUS_STUECKE, NEUE_OPERN) },
+  klavier: { name: 'Nur Klavier', marke: 'CHitster Klavier', frage: 'Wann wurde das komponiert?',
+             liste: teilausgabe(KLAVIER_AUS_STUECKE, NEUES_KLAVIER) },
 };
 const auswahl = (ausgabe, stufe) => AUSGABEN[ausgabe].liste.filter(s => s.stufe <= stufe);
 function fuelleStufen(feld, ausgabe) {

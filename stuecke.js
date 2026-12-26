@@ -29,7 +29,7 @@ const STUECKE = String.raw`
 19 | 1711 | Antonio Vivaldi | L’estro armonico, Konzert a-Moll op. 3 Nr. 8 | 1. Satz: Allegro | 1 | OUeMmaHhxWY DnBoLQB3xk0 oKdcwyjDCYI |
 20 | ~1715 | Antonio Vivaldi | Gloria D-Dur RV 589 | Gloria in excelsis Deo | 1 | nDZwEVCc3oY Ydgh476_B9A |
 21 | 1717 | Alessandro Marcello | Oboenkonzert d-Moll | 2. Satz: Adagio | 1 | MXWslOwnpkg TmuAUMbsZPg | Erstdruck 1717
-22 | 1717 | François Couperin | Second livre de pièces de clavecin | Les Barricades mystérieuses | 2 | p8ATCh6sarM syB9mxe8CHk M33mfhQUJnM |
+22 | 1717 | François Couperin | Second livre de pièces de clavecin | Les Barricades mystérieuses | 2 | p8ATCh6sarM GmERxLY9lls |
 23 | 1717 | Georg Friedrich Händel | Wassermusik | Alla Hornpipe | 1 | 7jr8TgXS4S4 jktB9Nwl7dI |
 24 | 1720 | Johann Sebastian Bach | Partita für Violine Nr. 2 d-Moll | Chaconne | 1 | FK6GAxv_x2o 6XnXQOZd0ZI |
 25 | ~1720 | Johann Sebastian Bach | Cellosuite Nr. 1 G-Dur | Prélude | 1 | IC1mWcl3B4Q jCSqHFgSUhU |
@@ -155,7 +155,7 @@ const STUECKE = String.raw`
 145 | 1846 | Hector Berlioz | La damnation de Faust | Marche hongroise (Rákóczi-Marsch) | 1 | cpx7Bbvj7JI ic4SFprLNDo |
 146 | 1846 | Clara Schumann | Klaviertrio g-Moll | 1. Satz: Allegro moderato | 2 | 3aWJSVjI4i0 PwNDB8aoD_w |
 147 | 1847 | Frédéric Chopin | Walzer Des-Dur op. 64 Nr. 1 „Minutenwalzer“ | | 1 | 3H0SRv8QNwk P8BT_qwenJs |
-148 | 1847 | Franz Liszt | Ungarische Rhapsodie Nr. 2 | | 1 | lmfaARxYFVo BlQu89lppi8 |
+148 | 1847 | Franz Liszt | Ungarische Rhapsodie Nr. 2 | | 1 | lmfaARxYFVo B2QfHgS2zxo |
 149 | 1848 | Robert Schumann | Album für die Jugend | Fröhlicher Landmann | 1 | XtDKLdBBVWk SB_ChqUSv2M WzwtXws9EB8 |
 150 | 1848 | Johann Strauss (Vater) | Radetzky-Marsch | | 1 | Z8uKsNQ-0p4 eab_eFtTKFs |
 151 | 1850 | Franz Liszt | Liebestraum Nr. 3 | | 1 | 8wIluSCpTaY FZ651tNXp0Y |
@@ -301,7 +301,7 @@ const STUECKE = String.raw`
 291 | 1913 | Anton Webern | Sechs Bagatellen op. 9 | Nr. 1: Mäßig | 2 | 0eIuo4gLXOQ 7DjJhaqp1sI |
 292 | 1914 | Ralph Vaughan Williams | The Lark Ascending | | 1 | Cyw6Ul2Rx3w ZR2JlDnT2l8 | Orchesterfassung um 1920
 293 | 1915 | Manuel de Falla | El amor brujo | Ritueller Feuertanz | 1 | ODhSn8ygpVc iPCX1V4srJs ZQZ5P4iII9s |
-294 | 1915 | Béla Bartók | Rumänische Volkstänze | Stabtanz | 1 | Dpnrw0z2yg8 s4ZLem8JR_o qIuh5badel0 |
+294 | 1915 | Béla Bartók | Rumänische Volkstänze | Stabtanz | 1 | Dpnrw0z2yg8 s4ZLem8JR_o |
 295 | 1915 | Richard Strauss | Eine Alpensinfonie | Sonnenaufgang | 2 | 1-toTyu7bxk 1hLaag_mU5I |
 296 | 1915 | Sergei Rachmaninow | Vocalise | | 1 | EhZuVoYRAP0 b0FpMjsBerY |
 297 | 1917 | Gustav Holst | The Planets | Mars, the Bringer of War | 1 | EWwe4UTHlDI DfbIjVJSzTM | „Mars“ entstand schon 1914
