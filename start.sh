@@ -4,6 +4,6 @@
 # und unter einer nackten IP-Adresse (http://192.168...) sperrt es die meisten Aufnahmen.
 cd "$(dirname "$0")" || exit 1
 port=${1:-8765}
-echo "CHitster läuft unter http://localhost:$port/ (Beenden mit Strg+C)"
+echo "Ohrakel läuft unter http://localhost:$port/ (Beenden mit Strg+C)"
 (sleep 1; xdg-open "http://localhost:$port/" >/dev/null 2>&1) &
 exec python3 -m http.server --bind localhost "$port"
