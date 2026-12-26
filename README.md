@@ -11,7 +11,7 @@ Ein Musikquiz mit klassischer Musik von 1600 bis 1951. Ihr hört ein Stück und 
   - **Stopp!:** ohne Zeitleiste, wer das Stück zuerst erkennt, nennt Komponist und Werk
 - Ein bis acht Teams an einem Gerät
 
-Die Musik kommt von YouTube, dafür ist eine Internetverbindung nötig. Auf dem eigenen Rechner startet das Spiel mit `./start.sh`.
+Die Musik kommt von YouTube, dafür ist eine Internetverbindung nötig. Auf dem eigenen Rechner startet das Spiel unter Linux mit `./start.sh`. Auf anderen Systemen im Ordner `python3 -m http.server --bind localhost 8765` ausführen (unter Windows `python` statt `python3`) und http://localhost:8765/ öffnen. Direkt als Datei geöffnet spielt YouTube nichts ab.
 
 Die Stücke stehen in `stuecke.js`, `opern.js` und `klavier.js`, eine Zeile pro Karte. Das Format ist am Anfang von `stuecke.js` beschrieben.
 
