@@ -45,7 +45,8 @@ label { display: grid; gap: 4px; font-weight: 600; }
 
 /* Start */
 .einstieg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 5vw; min-height: calc(100vh - 62px); padding: 32px var(--rand); overflow: clip; }
-.plakat .platte { width: min(56vw, 92vh); margin-left: -14vw; }
+.plakat { display: grid; place-items: center; }
+.plakat .platte { width: min(100%, calc(100vh - 126px)); }
 .plakat .platte span { font-size: clamp(20px, 3vw, 42px); }
 fieldset { border: 0; padding: 0; margin: 24px 0 16px; }
 legend { font-weight: 600; padding: 0 0 6px; }
@@ -126,7 +127,7 @@ dialog ol { padding-left: 1.3em; }
 
 @media (max-width: 760px) {
   .einstieg { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 0; }
-  .plakat { height: 200px; }
+  .plakat { display: block; height: 200px; }
   .plakat .platte { width: 330px; margin: -140px auto 0; }
   .plakat .platte span { place-items: end center; padding-bottom: 16px; font-size: 22px; }
   .buehne { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 16px; }
