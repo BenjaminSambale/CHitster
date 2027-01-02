@@ -8,14 +8,19 @@
 <title>Ohrakel</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="stil.css">
+<script src="sprache.js"></script>
 </head>
 <body>
 
 <header id="kopf">
   <a class="marke" href="#">Ohrakel</a>
   <nav>
-    <button class="leise" id="zuRegeln">Regeln</button>
-    <button class="leise" id="neuesSpiel" hidden>Neues Spiel</button>
+    <button class="leise" id="zuRegeln"><span lang="de">Regeln</span><span lang="en">Rules</span></button>
+    <button class="leise" id="neuesSpiel" hidden><span lang="de">Neues Spiel</span><span lang="en">New game</span></button>
+    <div id="sprache" role="group" aria-label="Sprache / Language">
+      <button data-sprache="de" title="Deutsch" aria-label="Deutsch">DE</button>
+      <button data-sprache="en" title="English" aria-label="English">EN</button>
+    </div>
   </nav>
 </header>
 
@@ -26,30 +31,31 @@
   <section class="einstieg">
     <div class="plakat" aria-hidden="true"><div class="platte dreht"><span id="spanne"></span></div></div>
     <form id="einstellungen">
-      <h1 id="frage">Wann wurde das komponiert?</h1>
+      <h1 id="frage"></h1>
       <fieldset class="modi">
-        <legend>Spielart</legend>
+        <legend><span lang="de">Spielart</span><span lang="en">Game mode</span></legend>
         <label><input type="radio" name="modus" value="original" checked> Original</label>
-        <label><input type="radio" name="modus" value="zusammen"> Alle zusammen</label>
-        <label><input type="radio" name="modus" value="stopp"> Stopp!</label>
+        <label><input type="radio" name="modus" value="zusammen"> <span lang="de">Alle zusammen</span><span lang="en">All together</span></label>
+        <label><input type="radio" name="modus" value="stopp"> <span lang="de">Stopp!</span><span lang="en">Stop!</span></label>
       </fieldset>
       <p id="erklaerung"></p>
       <fieldset>
-        <legend>Wer spielt mit?</legend>
+        <legend><span lang="de">Wer spielt mit?</span><span lang="en">Who is playing?</span></legend>
         <div id="namen"></div>
-        <button type="button" class="leise" id="teamDazu">Team hinzufügen</button>
+        <button type="button" class="leise" id="teamDazu"><span lang="de">Team hinzufügen</span><span lang="en">Add a team</span></button>
       </fieldset>
       <div class="zeile">
-        <label for="ausgabe">Ausgabe <select id="ausgabe"></select></label>
-        <label for="ziel"><span id="zielText">Karten zum Sieg</span>
+        <label for="ausgabe"><span lang="de">Ausgabe</span><span lang="en">Edition</span> <select id="ausgabe"></select></label>
+        <label for="ziel"><span id="zielText"></span>
           <select id="ziel"></select>
         </label>
-        <label for="stufe">Stücke
+        <label for="stufe"><span lang="de">Stücke</span><span lang="en">Pieces</span>
           <select id="stufe"></select>
         </label>
       </div>
-      <button class="haupt" id="los">Spiel starten</button>
-      <p class="klein">Die Musik kommt von YouTube. Mit dem Start werden Daten an Google übertragen.</p>
+      <button class="haupt" id="los"><span lang="de">Spiel starten</span><span lang="en">Start the game</span></button>
+      <p class="klein" lang="de">Die Musik kommt von YouTube. Mit dem Start werden Daten an Google übertragen.</p>
+      <p class="klein" lang="en">The music comes from YouTube. Starting the game transfers data to Google.</p>
     </form>
   </section>
 </main>
@@ -72,9 +78,9 @@
     <div class="pult">
       <div id="ansage"></div>
       <div class="tasten" id="technik">
-        <button class="haupt" id="abspielen">Abspielen</button>
-        <button id="vonVorn">Von vorn</button>
-        <button id="vor">30 s vor</button>
+        <button class="haupt" id="abspielen"></button>
+        <button id="vonVorn"><span lang="de">Von vorn</span><span lang="en">From the start</span></button>
+        <button id="vor"><span lang="de">30 s vor</span><span lang="en">Skip 30 s</span></button>
       </div>
       <div id="aktionen"></div>
     </div>
@@ -86,6 +92,7 @@
 </main>
 
 <dialog id="regeln">
+  <div lang="de">
   <h2>Regeln</h2>
   <h3>Original</h3>
   <ol>
@@ -105,19 +112,49 @@
   </ol>
   <h3>Stopp!</h3>
   <ol>
-    <li>Wer das Stück erkennt, ruft. Der Spielmaster drückt Stopp und tippt das Team an, das zuerst gerufen hat.</li>
-    <li>Das Team nennt Komponist und Werk laut. Der Komponist bringt einen Punkt, das Werk zwei. Ist beides falsch, kostet es einen Punkt.</li>
+    <li>Wer den Komponisten oder das Werk erkennt, ruft. Der Spielmaster drückt Stopp und tippt das Team an, das zuerst gerufen hat.</li>
+    <li>Das Team nennt Komponist, Werk oder beides laut. Komponist oder Werk bringt einen Punkt, beides zusammen drei. Ist nichts davon richtig, kostet es einen Punkt.</li>
     <li>Das Werk muss eindeutig benannt sein: „Mondscheinsonate“ gilt, „irgendein Klavierkonzert“ nicht. Der einzelne Satz oder die Arie muss nicht stimmen.</li>
     <li>Ab drei Teams setzt nach einem Treffer für ein Stück aus, wer die Punkte geholt hat.</li>
   </ol>
   <h3>Jahreszahlen</h3>
   <p>Es zählt das Jahr der Vollendung, bei Opern, Balletten und Schauspielmusik das der Uraufführung und sonst der Erstdruck. „Um“ steht vor ungefähren Jahren. Stücke ohne brauchbare Datierung fehlen, etwa Pachelbels Kanon und die Toccata d-Moll BWV 565.</p>
-  <button class="haupt" id="regelnZu">Schließen</button>
+  </div>
+  <div lang="en">
+  <h2>Rules</h2>
+  <h3>Original</h3>
+  <ol>
+    <li>Each team starts with one open card and two tokens.</li>
+    <li>On your turn, you listen to a piece and choose the gap in your own timeline where it belongs. Cards with the same year may be in any order.</li>
+    <li>Before the answer is revealed, the other teams may spend a token to challenge and choose a different gap. If the team was wrong and the challenge right, the card goes to the challengers.</li>
+    <li>If you name both composer and work correctly, you get a token (five at most).</li>
+    <li>One token swaps the piece for another, three tokens buy a card without guessing.</li>
+    <li>The first team to reach the required number of cards wins immediately, even through a challenge.</li>
+  </ol>
+  <h3>All together</h3>
+  <ol>
+    <li>There is one timeline for everyone. All teams hear the same piece and point to a gap at the same time, on command.</li>
+    <li>The game master enters the gaps one after another and reveals the answer. Several teams may choose the same gap.</li>
+    <li>Every correct gap scores one point. The card stays in the timeline in any case.</li>
+    <li>The first team with enough points wins. In case of a tie, the game goes on until one team is alone in the lead.</li>
+  </ol>
+  <h3>Stop!</h3>
+  <ol>
+    <li>If you recognise the composer or the work, shout. The game master presses Stop and taps the team that shouted first.</li>
+    <li>The team says the composer, the work or both out loud. Composer or work scores one point, both together three. If neither is right, it costs one point.</li>
+    <li>The work must be named unambiguously: “Moonlight Sonata” counts, “some piano concerto” does not. The individual movement or aria does not have to be right.</li>
+    <li>With three or more teams, whoever scored sits out the next piece.</li>
+  </ol>
+  <h3>Years</h3>
+  <p>What counts is the year of completion, for operas, ballets and incidental music that of the premiere, and otherwise that of the first publication. “c.” marks approximate years. Pieces without a usable date are left out, such as Pachelbel’s Canon and the Toccata in D minor, BWV 565.</p>
+  </div>
+  <button class="haupt" id="regelnZu"><span lang="de">Schließen</span><span lang="en">Close</span></button>
 </dialog>
 
 <script src="stuecke.js"></script>
 <script src="opern.js"></script>
 <script src="klavier.js"></script>
+<script src="englisch.js"></script>
 <script src="modi.js"></script>
 <script src="spiel.js"></script>
 </body>

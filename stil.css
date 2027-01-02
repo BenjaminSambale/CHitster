@@ -8,7 +8,7 @@
 :root { color-scheme: dark; --grund: #4b1535; --tief: #330a23; --hell: #fff4ef; --matt: #dcbccd; --gelb: #ffd44f; --tinte: #2a0a1d;
         --titel: Bodoni, "Bodoni 72", Didot, serif; --rand: max(16px, 4vw); }
 * { box-sizing: border-box; min-width: 0; }
-[hidden] { display: none !important; }
+[hidden], :root[lang=de] [lang=en], :root[lang=en] [lang=de] { display: none !important; }
 html, body { margin: 0; min-height: 100%; }
 body { background: var(--grund); color: var(--hell); font: 17px/1.5 Figtree, system-ui, sans-serif; overflow-x: clip; }
 h1, h2 { font-family: var(--titel); line-height: 1.05; margin: 0; font-weight: 700; text-wrap: balance; }
@@ -28,7 +28,11 @@ select, input { background: var(--hell); color: var(--tinte); border: 0; padding
 label { display: grid; gap: 4px; font-weight: 600; }
 
 #kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 8px var(--rand); background: var(--tief); }
-#kopf nav { display: flex; flex-wrap: wrap; }
+#kopf nav { display: flex; flex-wrap: wrap; align-items: center; }
+#sprache { display: flex; margin-left: 10px; }
+#sprache button { min-width: 44px; padding: 8px 10px; border-radius: 6px 0 0 6px; }
+#sprache button + button { border-radius: 0 6px 6px 0; margin-left: 2px; }
+#sprache [aria-pressed=true] { background: var(--hell); color: var(--tinte); }
 .marke { font: 700 26px/1 var(--titel); color: var(--hell); text-decoration: none; padding: 8px 0; }
 #meldung { margin: 0; max-width: none; padding: 12px var(--rand); background: var(--gelb); color: var(--tinte); font-weight: 600; }
 
@@ -129,11 +133,21 @@ dialog ol { padding-left: 1.3em; }
 
 .klein { font-size: 15px; color: var(--matt); }
 
+/* Auf dem Handy bleibt nur die jeweils andere Sprache stehen, damit die Kopfzeile einzeilig ist */
+@media (max-width: 480px) {
+  #kopf nav button { padding: 8px 6px; }
+  #sprache { margin-left: 6px; }
+  #sprache [aria-pressed=true] { display: none; }
+  #sprache button, #sprache button + button { border-radius: 6px; margin: 0; }
+  .modi { flex-wrap: nowrap; }
+  .modi label { flex: 1 1 auto; justify-content: center; padding: 8px 6px; white-space: nowrap; }
+  .modi label:last-of-type { margin-right: 0; }
+}
+
 @media (max-width: 760px) {
-  .einstieg { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 0; }
-  .plakat { display: block; height: 200px; }
-  .plakat .platte { width: 330px; margin: -140px auto 0; }
-  .plakat .platte span { place-items: end center; padding-bottom: 16px; font-size: 22px; }
+  .einstieg { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 20px; }
+  .plakat .platte { width: 200px; }
+  .plakat .platte span { width: 44%; font-size: 21px; }
   .buehne { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 16px; }
   .karte { width: 128px; }
 }
