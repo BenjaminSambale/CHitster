@@ -7,67 +7,67 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Ohrakel</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="stil.css">
-<script src="sprache.js"></script>
+<link rel="stylesheet" href="style.css">
+<script src="language.js"></script>
 </head>
 <body>
 
-<header id="kopf">
-  <a class="marke" href="#">Ohrakel</a>
+<header id="header">
+  <a class="brand" href="#">Ohrakel</a>
   <nav>
-    <button class="leise" id="zuRegeln"><span lang="de">Regeln</span><span lang="en">Rules</span></button>
-    <button class="leise" id="neuesSpiel" hidden><span lang="de">Neues Spiel</span><span lang="en">New game</span></button>
-    <div id="sprache" role="group" aria-label="Sprache / Language">
-      <button data-sprache="de" title="Deutsch" aria-label="Deutsch">DE</button>
-      <button data-sprache="en" title="English" aria-label="English">EN</button>
+    <button class="subtle" id="openRules"><span lang="de">Regeln</span><span lang="en">Rules</span></button>
+    <button class="subtle" id="newGame" hidden><span lang="de">Neues Spiel</span><span lang="en">New game</span></button>
+    <div id="language" role="group" aria-label="Sprache / Language">
+      <button data-language="de" title="Deutsch" aria-label="Deutsch">DE</button>
+      <button data-language="en" title="English" aria-label="English">EN</button>
     </div>
   </nav>
 </header>
 
-<p id="meldung" role="status" hidden></p>
+<p id="notice" role="status" hidden></p>
 
-<!-- Startseite -->
+<!-- Start page -->
 <main id="start" hidden>
-  <section class="einstieg">
-    <div class="plakat" aria-hidden="true"><div class="platte dreht"><span id="spanne"></span></div></div>
-    <form id="einstellungen">
-      <h1 id="frage"></h1>
-      <fieldset class="modi">
+  <section class="intro">
+    <div class="poster" aria-hidden="true"><div class="record spinning"><span id="range"></span></div></div>
+    <form id="settings">
+      <h1 id="question"></h1>
+      <fieldset class="modes">
         <legend><span lang="de">Spielart</span><span lang="en">Game mode</span></legend>
-        <label><input type="radio" name="modus" value="original" checked> Original</label>
-        <label><input type="radio" name="modus" value="zusammen"> <span lang="de">Alle zusammen</span><span lang="en">All together</span></label>
-        <label><input type="radio" name="modus" value="stopp"> <span lang="de">Stopp!</span><span lang="en">Stop!</span></label>
+        <label><input type="radio" name="mode" value="original" checked> Original</label>
+        <label><input type="radio" name="mode" value="together"> <span lang="de">Alle zusammen</span><span lang="en">All together</span></label>
+        <label><input type="radio" name="mode" value="stop"> <span lang="de">Stopp!</span><span lang="en">Stop!</span></label>
       </fieldset>
-      <p id="erklaerung"></p>
+      <p id="explanation"></p>
       <fieldset>
         <legend><span lang="de">Wer spielt mit?</span><span lang="en">Who is playing?</span></legend>
-        <div id="namen"></div>
-        <button type="button" class="leise" id="teamDazu"><span lang="de">Team hinzufügen</span><span lang="en">Add a team</span></button>
+        <div id="names"></div>
+        <button type="button" class="subtle" id="addTeam"><span lang="de">Team hinzufügen</span><span lang="en">Add a team</span></button>
       </fieldset>
-      <div class="zeile">
-        <label for="ausgabe"><span lang="de">Ausgabe</span><span lang="en">Edition</span> <select id="ausgabe"></select></label>
-        <label for="ziel"><span id="zielText"></span>
-          <select id="ziel"></select>
+      <div class="row">
+        <label for="edition"><span lang="de">Ausgabe</span><span lang="en">Edition</span> <select id="edition"></select></label>
+        <label for="goal"><span id="goalText"></span>
+          <select id="goal"></select>
         </label>
-        <label for="stufe"><span lang="de">Stücke</span><span lang="en">Pieces</span>
-          <select id="stufe"></select>
+        <label for="level"><span lang="de">Stücke</span><span lang="en">Pieces</span>
+          <select id="level"></select>
         </label>
       </div>
-      <button class="haupt" id="los"><span lang="de">Spiel starten</span><span lang="en">Start the game</span></button>
-      <p class="klein" lang="de">Die Musik kommt von YouTube. Mit dem Start werden Daten an Google übertragen.</p>
-      <p class="klein" lang="en">The music comes from YouTube. Starting the game transfers data to Google.</p>
+      <button class="primary" id="go"><span lang="de">Spiel starten</span><span lang="en">Start the game</span></button>
+      <p class="fineprint" lang="de">Die Musik kommt von YouTube. Mit dem Start werden Daten an Google übertragen.</p>
+      <p class="fineprint" lang="en">The music comes from YouTube. Starting the game transfers data to Google.</p>
     </form>
   </section>
 </main>
 
-<!-- Spiel -->
-<main id="spiel" hidden>
+<!-- Game -->
+<main id="game" hidden>
   <div id="teams"></div>
-  <section class="buehne">
-    <div class="schacht" id="schacht">
+  <section class="stage">
+    <div class="tray" id="tray">
       <div id="yt"></div>
-      <div class="deckel" id="deckel">
-        <div class="platte" id="platte"><span>?</span></div>
+      <div class="cover" id="cover">
+        <div class="record" id="record"><span>?</span></div>
         <svg class="arm" id="arm" viewBox="0 0 100 200" aria-hidden="true">
           <circle cx="70" cy="26" r="20" fill="#c9b7c4"/><circle cx="70" cy="26" r="11" fill="#7d6276"/>
           <path d="M70 26 V120 L44 168" fill="none" stroke="#efe4ec" stroke-width="7" stroke-linejoin="round"/>
@@ -75,23 +75,23 @@
         </svg>
       </div>
     </div>
-    <div class="pult">
-      <div id="ansage"></div>
-      <div class="tasten" id="technik">
-        <button class="haupt" id="abspielen"></button>
-        <button id="vonVorn"><span lang="de">Von vorn</span><span lang="en">From the start</span></button>
-        <button id="vor"><span lang="de">30 s vor</span><span lang="en">Skip 30 s</span></button>
+    <div class="panel">
+      <div id="prompt"></div>
+      <div class="buttons" id="controls">
+        <button class="primary" id="play"></button>
+        <button id="restart"><span lang="de">Von vorn</span><span lang="en">From the start</span></button>
+        <button id="forward"><span lang="de">30 s vor</span><span lang="en">Skip 30 s</span></button>
       </div>
-      <div id="aktionen"></div>
+      <div id="actions"></div>
     </div>
   </section>
-  <section id="leiste" hidden>
-    <h2 id="leisteTitel"></h2>
-    <div class="zeitleiste" id="zeitleiste"></div>
+  <section id="timelineSection" hidden>
+    <h2 id="timelineTitle"></h2>
+    <div class="timeline" id="timeline"></div>
   </section>
 </main>
 
-<dialog id="regeln">
+<dialog id="rules">
   <div lang="de">
   <h2>Regeln</h2>
   <h3>Original</h3>
@@ -148,14 +148,13 @@
   <h3>Years</h3>
   <p>What counts is the year of completion, for operas, ballets and incidental music that of the premiere, and otherwise that of the first publication. “c.” marks approximate years. Pieces without a usable date are left out, such as Pachelbel’s Canon and the Toccata in D minor, BWV 565.</p>
   </div>
-  <button class="haupt" id="regelnZu"><span lang="de">Schließen</span><span lang="en">Close</span></button>
+  <button class="primary" id="closeRules"><span lang="de">Schließen</span><span lang="en">Close</span></button>
 </dialog>
 
-<script src="stuecke.js"></script>
-<script src="opern.js"></script>
-<script src="klavier.js"></script>
-<script src="englisch.js"></script>
-<script src="modi.js"></script>
-<script src="spiel.js"></script>
+<script src="pieces.js"></script>
+<script src="opera.js"></script>
+<script src="piano.js"></script>
+<script src="modes.js"></script>
+<script src="game.js"></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
 #!/bin/bash
-# Startet CHitster auf diesem Rechner und öffnet es im Browser.
-# Die Adresse muss "localhost" lauten: Direkt als Datei geöffnet spielt YouTube gar nichts ab,
-# und unter einer nackten IP-Adresse (http://192.168...) sperrt es die meisten Aufnahmen.
+# Starts CHitster on this computer and opens it in the browser.
+# The address has to be "localhost": YouTube plays nothing at all if the page is opened directly as a file,
+# and it blocks most recordings if the page is served from a bare IP address (http://192.168...).
 cd "$(dirname "$0")" || exit 1
 port=${1:-8765}
-echo "Ohrakel läuft unter http://localhost:$port/ (Beenden mit Strg+C)"
+echo "Ohrakel is running at http://localhost:$port/ (press Ctrl+C to stop)"
 (sleep 1; xdg-open "http://localhost:$port/" >/dev/null 2>&1) &
 exec python3 -m http.server --bind localhost "$port"
